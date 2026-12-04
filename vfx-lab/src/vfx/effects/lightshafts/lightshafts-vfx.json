@@ -1,0 +1,48 @@
+{
+    "$schema": "./config.ts (normalizeLightShaftsConfig)",
+    "$about": "Sun shafts through an opening plus their pool on the ground. The opening stands on the effect's origin in the local XY plane; light passes it towards +Z. Data only; invalid values fall back to config.ts defaults with a console warning.",
+    "version": 1,
+
+    "$light": "Line the pool up with the baked light patch on the ground using elevation (sun height, degrees) and skew (sideways angle off the opening's normal, degrees); the shafts follow.",
+    "enabled": true,
+    "light": {
+        "elevation": 32,
+        "skew": 20,
+        "color": "#ffc47e"
+    },
+    "opening": {
+        "width": 4,
+        "height": [0.5, 7],
+        "backLength": 5
+    },
+    "shafts": {
+        "enabled": true,
+        "count": 12,
+        "width": [0.15, 0.8],
+        "intensity": 0.35,
+        "softness": 1.6,
+        "sourceFade": 0.25,
+        "endFade": 0.35,
+        "reach": 1,
+        "dustAmount": 0.45,
+        "dustScale": 0.6,
+        "dustSpeed": 0.35,
+        "flicker": 0.25,
+        "flickerSpeed": 0.5,
+        "nearFade": [1, 5],
+        "viewFade": 0.7,
+        "minScreenWidth": 0.002,
+        "seed": 1
+    },
+    "$pool": "The pool multiplies what the ground already shows (dst * (1 + k)): lit asphalt brightens, baked shadows stay dark.",
+    "pool": {
+        "enabled": true,
+        "intensity": 0.45,
+        "color": "#ffd59a",
+        "edgeSoftness": 0.2,
+        "stripes": 0.35,
+        "stripeScale": 1,
+        "lift": 0.02
+    },
+    "renderOrder": 40
+}

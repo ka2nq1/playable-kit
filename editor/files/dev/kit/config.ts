@@ -31,6 +31,43 @@ export interface EditorTab {
     build(panel: ControlPanel, ctx: EditorContext): void;
 }
 
+/** One thing a route can carry: a car model, a character skin… */
+export interface RouteObjectOption {
+    /** Shown in the picker. */
+    label: string;
+    /** `<optgroup>` the option sits in, e.g. "Cars", "People". */
+    group?: string;
+    /**
+     * What the route's metadata gets when this object is picked. An option is the route's current
+     * one when every entry here matches; keys that other options set are removed on a switch.
+     */
+    metadata: Record<string, unknown>;
+}
+
+/**
+ * The Scene tab's "Route object" picker: which object moves along the selected route, plus a
+ * "New route" button that creates a route already carrying one.
+ */
+/** A further per-route choice under the object picker: an animation, a behaviour… */
+export interface RoutePicker {
+    label: string;
+    options: readonly RouteObjectOption[];
+    /** The entry that removes the option keys again. Default "— default —". */
+    noneLabel?: string;
+    /** Shown only for routes this accepts, e.g. animations only on character routes. */
+    appliesTo?(metadata: Record<string, unknown>): boolean;
+}
+
+export interface RouteObjects {
+    options: readonly RouteObjectOption[];
+    /** Further pickers for the selected route, under the object one. */
+    pickers?: readonly RoutePicker[];
+    /** Metadata a new route starts with besides the picked object's (speed, count…). */
+    newRouteMetadata?: Record<string, unknown>;
+    /** Id base for new routes: `walkers`, `walkers-2`… Default `route`. */
+    newRouteId?: string;
+}
+
 /** Fire-and-forget effects (quarks bursts, confetti) placed as markers with `metadata.vfx`. */
 export interface OneShotEffects {
     ids: readonly string[];
@@ -79,6 +116,8 @@ export interface EditorConfig {
      * for games that look route points up by name.
      */
     keepWaypointNames?: boolean;
+    /** Lets the Scene tab pick what moves along a route and create routes with an object on them. */
+    routeObjects?: RouteObjects;
     /** Passed through to `PathEditor` over the kit's defaults (labels, `canEdit`, rigs, placement…). */
     pathEditor?: Partial<PathEditorOptions>;
     /** Passed through to `PathEditorPanel` (e.g. `visuals` for the characters' mesh sets). */

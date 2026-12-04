@@ -1,0 +1,35 @@
+{
+    "$schema": "./config.ts (normalizeDustMotesConfig)",
+    "$about": "Dust hanging in the air around the camera. World-space and camera-wrapped: where the effect object stands does not matter. Data only; invalid values fall back to config.ts defaults with a console warning.",
+    "version": 1,
+
+    "$look": "Matte specks, normal-blended so they do not read as glowing on a bright scene. Sizes are world metres; maxPixels caps a speck right by the lens.",
+    "enabled": true,
+    "color": "#e9e1d3",
+    "alpha": 0.55,
+    "twinkle": 0,
+    "maxPixels": 6,
+    "renderOrder": 50,
+    "seed": 1,
+
+    "$wide": "A box of points wrapped around the camera, for a travelling camera. farFade must end inside half the box or the wrap shows.",
+    "wide": {
+        "count": 1200,
+        "box": 20,
+        "nearFade": [1, 2],
+        "farFade": [7, 10],
+        "size": [0.015, 0.035]
+    },
+
+    "$scope": "Through a scope a box puts almost nothing in the frustum, so this layer anchors points to world directions in an angular window around the view. windowsPerTurn must be whole; distance is scaled by the magnification of fov against referenceFov.",
+    "scope": {
+        "count": 600,
+        "windowsPerTurn": 20,
+        "distance": [1.5, 8],
+        "fov": 5
+    },
+
+    "$crossfade": "The scope layer takes over across this magnification range (referenceFov / current FOV, by tangents).",
+    "referenceFov": 60,
+    "crossfade": [3, 10]
+}

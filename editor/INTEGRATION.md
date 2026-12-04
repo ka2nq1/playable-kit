@@ -96,6 +96,7 @@ Scaffolded with `TODO(kit)` markers. Fill from the project:
 | `setPaused` | `DebugMode.setPaused(p)` | `TimeC.paused = p` + `PlayerC.setInputEnabled(!p)` |
 | `onEnable/onDisable` | — | `hideChildren(CameraC.camera)`, `setFov(camera, 55)`, `CameraC.setEditorControl(on)` |
 | `keepWaypointNames` | — | `true` (cinematics look points up by name) |
+| `routeObjects` | — | Scene tab picker of what moves along a route (cars, character skins) + "New route" with one |
 | `pathEditor` | — | `render.labelFormatter`, `canEdit` protecting mission routes |
 
 `onFrame` must keep firing while the game is paused — it is the template's `UpdateController`,

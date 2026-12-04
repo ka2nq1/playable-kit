@@ -1,0 +1,438 @@
+{
+    "version": 1,
+    "projectile": {
+        "points": [
+            [
+                0,
+                1.55,
+                0.3
+            ],
+            [
+                0.05,
+                1.5,
+                -35
+            ],
+            [
+                0,
+                1.45,
+                -70
+            ]
+        ],
+        "speed": 300,
+        "spin": 30,
+        "scale": 1
+    },
+    "keys": [
+        {
+            "id": "start",
+            "duration": 0,
+            "anchor": "",
+            "slowmo": 0.04,
+            "slowmoCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "move": "follow",
+            "moveCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "orbitAxis": "up",
+            "orbitDirection": 1,
+            "orbitTurns": 0,
+            "camera": [
+                0.22,
+                0.05,
+                -0.45
+            ],
+            "look": [
+                0,
+                0,
+                0.6
+            ],
+            "lookTarget": "",
+            "fov": 40,
+            "roll": 0
+        },
+        {
+            "id": "bottle",
+            "duration": 1.5,
+            "anchor": "shatter",
+            "slowmo": 0.004,
+            "slowmoCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "move": "orbit",
+            "moveCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "orbitAxis": "up",
+            "orbitDirection": 1,
+            "orbitTurns": 0,
+            "camera": [
+                -0.3,
+                0.08,
+                0.55
+            ],
+            "look": [
+                0,
+                0,
+                0
+            ],
+            "lookTarget": "",
+            "fov": 48,
+            "roll": 0,
+            "anchorOffset": -0.3,
+            "hold": 0.6
+        },
+        {
+            "id": "cruise",
+            "duration": 1.6,
+            "anchor": "",
+            "slowmo": 0.05,
+            "slowmoCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "move": "follow",
+            "moveCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "orbitAxis": "up",
+            "orbitDirection": 1,
+            "orbitTurns": 0,
+            "camera": [
+                0.35,
+                0.06,
+                -0.6
+            ],
+            "look": [
+                0,
+                0,
+                1
+            ],
+            "lookTarget": "",
+            "fov": 40,
+            "roll": 0
+        },
+        {
+            "id": "impact",
+            "duration": 1.4,
+            "anchor": "hit",
+            "slowmo": 0.008,
+            "slowmoCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "move": "follow",
+            "moveCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "orbitAxis": "up",
+            "orbitDirection": 1,
+            "orbitTurns": 0,
+            "camera": [
+                0.7,
+                0.25,
+                -0.2
+            ],
+            "look": [
+                0,
+                0,
+                0
+            ],
+            "lookTarget": "target",
+            "fov": 38,
+            "roll": 0
+        },
+        {
+            "id": "end",
+            "duration": 1.6,
+            "anchor": "",
+            "slowmo": 1,
+            "slowmoCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "move": "path",
+            "moveCurve": [
+                0.33,
+                0,
+                0.67,
+                1
+            ],
+            "orbitAxis": "up",
+            "orbitDirection": 1,
+            "orbitTurns": 0,
+            "camera": [
+                1.6,
+                0.5,
+                -2.6
+            ],
+            "look": [
+                0,
+                0,
+                0
+            ],
+            "lookTarget": "target",
+            "fov": 42,
+            "roll": 0
+        }
+    ],
+    "objects": [
+        {
+            "id": "bottle",
+            "name": "Bottle",
+            "kind": "bottle",
+            "model": "green",
+            "position": [
+                0.05,
+                1.38,
+                -35
+            ],
+            "rotationY": 0,
+            "scale": 1,
+            "visibleInGameplay": true,
+            "visibleFrom": 0,
+            "visibleTo": -1,
+            "keys": [],
+            "driveSpeed": 0,
+            "driveFrom": 0,
+            "attachTo": "",
+            "attachNode": ""
+        },
+        {
+            "id": "target",
+            "name": "Target",
+            "kind": "target",
+            "model": "",
+            "position": [
+                0,
+                0,
+                -70.05
+            ],
+            "rotationY": 0,
+            "scale": 1,
+            "visibleInGameplay": true,
+            "visibleFrom": 0,
+            "visibleTo": -1,
+            "keys": [],
+            "driveSpeed": 0,
+            "driveFrom": 0,
+            "attachTo": "",
+            "attachNode": ""
+        },
+        {
+            "id": "crate-1",
+            "name": "Crate",
+            "kind": "crate",
+            "model": "wood",
+            "position": [
+                -1.6,
+                0,
+                -33
+            ],
+            "rotationY": 20,
+            "scale": 1,
+            "visibleInGameplay": true,
+            "visibleFrom": 0,
+            "visibleTo": -1,
+            "keys": [],
+            "driveSpeed": 0,
+            "driveFrom": 0,
+            "attachTo": "",
+            "attachNode": "",
+            "params": {
+                "size": 0.7
+            }
+        },
+        {
+            "id": "crate-2",
+            "name": "Crate",
+            "kind": "crate",
+            "model": "metal",
+            "position": [
+                1.4,
+                0,
+                -37
+            ],
+            "rotationY": -35,
+            "scale": 1,
+            "visibleInGameplay": true,
+            "visibleFrom": 0,
+            "visibleTo": -1,
+            "keys": [],
+            "driveSpeed": 0,
+            "driveFrom": 0,
+            "attachTo": "",
+            "attachNode": "",
+            "params": {
+                "size": 0.5
+            }
+        }
+    ],
+    "events": [
+        {
+            "id": "shatter",
+            "type": "shatter",
+            "enabled": true,
+            "trigger": "distance",
+            "at": 35.05,
+            "target": "bottle",
+            "secondary": "",
+            "params": {
+                "force": 2.5,
+                "forward": 0.7,
+                "size": 0.018,
+                "gravity": 9.8
+            }
+        },
+        {
+            "id": "hit",
+            "type": "knockdown",
+            "enabled": true,
+            "trigger": "distance",
+            "at": 70.2,
+            "target": "target",
+            "secondary": "",
+            "params": {
+                "speed": 7,
+                "bounce": 0.12
+            }
+        }
+    ],
+    "vfx": [
+        {
+            "id": "lines",
+            "type": "speedLines",
+            "enabled": true,
+            "key": "start",
+            "t": 0,
+            "duration": 0.8,
+            "preset": "dust",
+            "anchor": "",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 0.6
+        },
+        {
+            "id": "vignette",
+            "type": "vignette",
+            "enabled": true,
+            "key": "",
+            "t": 0,
+            "duration": -1,
+            "preset": "dust",
+            "anchor": "",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 0.45
+        },
+        {
+            "id": "glass",
+            "type": "burst",
+            "enabled": true,
+            "key": "bottle",
+            "t": 0,
+            "duration": 1,
+            "preset": "glass",
+            "anchor": "bottle",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 1
+        },
+        {
+            "id": "splash",
+            "type": "burst",
+            "enabled": true,
+            "key": "bottle",
+            "t": 0,
+            "duration": 1,
+            "preset": "liquid",
+            "anchor": "bottle",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 0.6
+        },
+        {
+            "id": "dust",
+            "type": "burst",
+            "enabled": true,
+            "key": "impact",
+            "t": 0,
+            "duration": 1,
+            "preset": "dust",
+            "anchor": "target",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 1
+        },
+        {
+            "id": "flash",
+            "type": "flash",
+            "enabled": true,
+            "key": "impact",
+            "t": 0,
+            "duration": 0.25,
+            "preset": "dust",
+            "anchor": "",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "intensity": 0.5
+        }
+    ],
+    "shakes": [
+        {
+            "id": "impact-shake",
+            "enabled": true,
+            "t": 0,
+            "key": "impact",
+            "duration": 0.5,
+            "amplitude": 1.5,
+            "offset": 0.02,
+            "frequency": 14,
+            "attack": 0.15,
+            "roll": 0.3
+        }
+    ]
+}

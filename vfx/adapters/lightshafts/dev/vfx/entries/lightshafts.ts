@@ -1,0 +1,40 @@
+import { vfxEntry } from "../../kit/vfxEntry";
+import LightShaftsC from "../../../src/controllers/VFX/LightShaftsC";
+import labConfig from "../../../src/vfx/effects/lightshafts/lightshafts-vfx.json";
+
+export default vfxEntry(LightShaftsC, {
+    label: "Light shafts",
+    group: "Weather & air",
+    hint: "sun shafts out of an alley + ground pool",
+    defaults: labConfig,
+    preview: { camera: { position: [7, 3, 9], target: [0, 2, 2] } },
+    schema: {
+        "light.elevation": { min: 3, max: 89, step: 0.5, label: "Elevation°" },
+        "light.skew": { min: -85, max: 85, step: 0.5, label: "Skew°" },
+        "opening.width": { min: 0.2, max: 30, step: 0.1 },
+        "opening.height": { min: 0, max: 40, step: 0.1 },
+        "opening.backLength": { min: 0, max: 30, step: 0.1 },
+        "shafts.count": { min: 0, max: 64, step: 1 },
+        "shafts.width": { min: 0.01, max: 4, step: 0.01 },
+        "shafts.intensity": { min: 0, max: 3, step: 0.01 },
+        "shafts.softness": { min: 0.2, max: 8, step: 0.05 },
+        "shafts.sourceFade": { min: 0, max: 1, step: 0.01 },
+        "shafts.endFade": { min: 0, max: 1, step: 0.01 },
+        "shafts.reach": { min: 0.05, max: 1.5, step: 0.01 },
+        "shafts.dustAmount": { min: 0, max: 1, step: 0.01 },
+        "shafts.dustScale": { min: 0, max: 4, step: 0.01 },
+        "shafts.dustSpeed": { min: 0, max: 3, step: 0.01 },
+        "shafts.flicker": { min: 0, max: 1, step: 0.01 },
+        "shafts.flickerSpeed": { min: 0, max: 4, step: 0.01 },
+        "shafts.nearFade": { min: 0, max: 30, step: 0.1 },
+        "shafts.viewFade": { min: 0, max: 1, step: 0.01 },
+        "shafts.minScreenWidth": { min: 0, max: 0.01, step: 0.0001, label: "Min px width" },
+        "shafts.seed": { min: 0, max: 100, step: 1 },
+        "pool.intensity": { min: 0, max: 1, step: 0.01 },
+        "pool.edgeSoftness": { min: 0.001, max: 0.5, step: 0.005 },
+        "pool.stripes": { min: 0, max: 1, step: 0.01 },
+        "pool.stripeScale": { min: 0, max: 6, step: 0.05 },
+        "pool.lift": { min: 0, max: 0.5, step: 0.005 },
+        renderOrder: { min: -100, max: 100, step: 1 },
+    },
+});

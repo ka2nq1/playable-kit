@@ -1,0 +1,365 @@
+.cin-root {
+    --cin-bg: rgba(16, 18, 24, 0.94);
+    --cin-panel: #1b1f28;
+    --cin-line: #2d3442;
+    --cin-text: #d7deea;
+    --cin-dim: #8892a6;
+    --cin-accent: #ff7ad9;
+    --cin-ok: #7dff9b;
+    --cin-inspector-width: 320px;
+    --cin-bottom-height: 170px;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    font: 12px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--cin-text);
+}
+
+.cin-root button,
+.cin-root select,
+.cin-root input {
+    font: inherit;
+    color: var(--cin-text);
+    background: #252b37;
+    border: 1px solid var(--cin-line);
+    border-radius: 4px;
+    padding: 3px 7px;
+}
+
+.cin-root button {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cin-root button:hover:not(:disabled) {
+    background: #313949;
+}
+
+.cin-root button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.cin-root button.cin-on {
+    background: #4a2a43;
+    border-color: var(--cin-accent);
+}
+
+.cin-root button.cin-dirty {
+    border-color: #ffc83d;
+    color: #ffc83d;
+}
+
+.cin-surface {
+    position: fixed;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+}
+
+.cin-labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cin-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(10, 12, 16, 0.7);
+    white-space: nowrap;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.cin-label-key {
+    color: #bfefff;
+}
+
+.cin-label-event {
+    color: #ffe066;
+}
+
+.cin-label-object {
+    color: #8fe3ff;
+}
+
+.cin-label.cin-selected {
+    color: #fff;
+    background: rgba(255, 122, 217, 0.55);
+}
+
+.cin-frame {
+    position: fixed;
+    box-shadow: 0 0 0 100vmax rgba(6, 8, 12, 0.92);
+    outline: 1px solid var(--cin-accent);
+    pointer-events: none;
+}
+
+.cin-pip {
+    position: absolute;
+    right: calc(var(--cin-inspector-width) + 12px);
+    bottom: calc(var(--cin-bottom-height) + 12px);
+    width: 320px;
+    height: 180px;
+    border: 2px solid var(--cin-accent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.cin-inspector {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: var(--cin-bottom-height);
+    width: var(--cin-inspector-width);
+    overflow-y: auto;
+    background: var(--cin-bg);
+    border-left: 1px solid var(--cin-line);
+    pointer-events: auto;
+    padding: 6px 10px 20px;
+    box-sizing: border-box;
+}
+
+.cin-piloting .cin-inspector {
+    border-left-color: var(--cin-accent);
+}
+
+.cin-section {
+    border-bottom: 1px solid var(--cin-line);
+    padding: 6px 0 10px;
+}
+
+.cin-section h3 {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.cin-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+.cin-row > label {
+    flex: 0 0 112px;
+    color: var(--cin-dim);
+}
+
+.cin-row > input[type="number"],
+.cin-row > input[type="text"],
+.cin-row > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cin-row > input.cin-short {
+    flex: 0 0 70px;
+}
+
+.cin-buttons {
+    flex-wrap: wrap;
+}
+
+.cin-stops button {
+    padding: 2px 6px;
+}
+
+.cin-slider {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 !important;
+    accent-color: var(--cin-accent);
+}
+
+.cin-scrub {
+    cursor: ew-resize;
+    user-select: none;
+}
+
+.cin-scrub:hover {
+    color: #fff;
+}
+
+.cin-label-row {
+    margin: 8px 0 3px;
+    color: var(--cin-dim);
+}
+
+.cin-vector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.cin-vector-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cin-vector-cell > span {
+    font-size: 10px;
+    color: var(--cin-dim);
+}
+
+.cin-vector-cell > input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cin-info {
+    margin: 4px 0;
+    color: #9fd8ff;
+}
+
+.cin-note,
+.cin-help {
+    margin: 6px 0;
+    color: var(--cin-dim);
+}
+
+.cin-help > div {
+    margin: 2px 0;
+}
+
+.cin-curve {
+    margin: 2px 0 8px;
+}
+
+.cin-curve canvas {
+    display: block;
+    border-radius: 4px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.cin-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.cin-presets button {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.cin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cin-list-item {
+    text-align: left;
+}
+
+.cin-box {
+    border: 1px solid var(--cin-line);
+    border-radius: 4px;
+    padding: 4px 6px;
+    margin: 6px 0;
+}
+
+.cin-box > .cin-row:first-child {
+    justify-content: space-between;
+}
+
+.cin-inline {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.cin-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--cin-bottom-height);
+    background: var(--cin-bg);
+    border-top: 1px solid var(--cin-line);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--cin-line);
+    overflow-x: auto;
+}
+
+.cin-spacer {
+    width: 10px;
+    flex: 0 0 10px;
+}
+
+.cin-status {
+    min-width: 260px;
+    font-variant-numeric: tabular-nums;
+    color: var(--cin-dim);
+}
+
+.cin-message {
+    flex: 1 1 auto;
+    color: var(--cin-ok);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cin-message.cin-error {
+    color: #ff6b6b;
+}
+
+.cin-save-note {
+    color: #ffc83d;
+    white-space: nowrap;
+}
+
+.cin-timebar {
+    flex: 1 1 auto;
+    position: relative;
+}
+
+.cin-timebar canvas {
+    display: block;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.cin-picker {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--cin-bg);
+    border: 1px solid var(--cin-line);
+    border-radius: 6px;
+    pointer-events: auto;
+}
+
+.cin-picker span {
+    color: var(--cin-dim);
+}
+
+.cin-picker select {
+    min-width: 190px;
+}

@@ -26,6 +26,14 @@ import { createHeatDistortionLabEffect } from "./effects/heatDistortionLabEffect
 import { createIceSurfaceLabEffect } from "./effects/iceSurfaceLabEffect";
 import { createSnowstormLabEffect } from "./effects/snowstormLabEffect";
 import { createSkyLabEffect } from "./effects/skyLabEffect";
+import { createScreenSmashLabEffect } from "./effects/screenSmashLabEffect";
+import { createBulletTrailLabEffect } from "./effects/bulletTrailLabEffect";
+import { createGlassShatterLabEffect } from "./effects/glassShatterLabEffect";
+import { createCupBreakLabEffect } from "./effects/cupBreakLabEffect";
+import { createCandleLabEffect } from "./effects/candleLabEffect";
+import { createMaskShatterLabEffect } from "./effects/maskShatterLabEffect";
+import { createDustMotesLabEffect } from "./effects/dustMotesLabEffect";
+import { createLightShaftsLabEffect } from "./effects/lightShaftsLabEffect";
 
 /**
  * What the lab hands an effect at creation.
@@ -181,6 +189,62 @@ export const EFFECTS: readonly LabEffectEntry[] = [
         hint: "ambient drifting lights",
         group: "Ambient",
         create: createFirefliesLabEffect,
+    },
+    {
+        id: "dustmotes",
+        label: "Dust motes",
+        hint: "dust hanging in the air, scope-aware",
+        group: "Ambient",
+        create: createDustMotesLabEffect,
+    },
+    {
+        id: "lightshafts",
+        label: "Light shafts",
+        hint: "sun shafts out of an alley + ground pool",
+        group: "Ambient",
+        create: createLightShaftsLabEffect,
+    },
+    {
+        id: "screensmash",
+        label: "Screen smash",
+        hint: "ball through a big LED screen",
+        group: "Impacts",
+        create: createScreenSmashLabEffect,
+    },
+    {
+        id: "glassshatter",
+        label: "Glass shatter",
+        hint: "pane a round goes through",
+        group: "Impacts",
+        create: createGlassShatterLabEffect,
+    },
+    {
+        id: "cupbreak",
+        label: "Cup break",
+        hint: "round through a coffee cup",
+        group: "Impacts",
+        create: createCupBreakLabEffect,
+    },
+    {
+        id: "maskshatter",
+        label: "Mask shatter",
+        hint: "head mask bursting into chunks",
+        group: "Impacts",
+        create: createMaskShatterLabEffect,
+    },
+    {
+        id: "bullettrail",
+        label: "Bullet trail",
+        hint: "hot streak, sparks, air wake",
+        group: "Weapons",
+        create: createBulletTrailLabEffect,
+    },
+    {
+        id: "candle",
+        label: "Candle",
+        hint: "flame blown out by a bullet, smoke",
+        group: "Weapons",
+        create: createCandleLabEffect,
     },
     {
         id: "sky",

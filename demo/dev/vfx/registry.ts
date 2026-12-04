@@ -20,6 +20,14 @@ import icesurface from "./entries/icesurface";
 import snowstorm from "./entries/snowstorm";
 import fireflies from "./entries/fireflies";
 import sky from "./entries/sky";
+import screensmash from "./entries/screensmash";
+import bullettrail from "./entries/bullettrail";
+import glassshatter from "./entries/glassshatter";
+import cupbreak from "./entries/cupbreak";
+import maskshatter from "./entries/maskshatter";
+import candle from "./entries/candle";
+import dustmotes from "./entries/dustmotes";
+import lightshafts from "./entries/lightshafts";
 
 export const VFX_ENTRIES: VfxDevEntry[] = [
     firepit,
@@ -38,4 +46,12 @@ export const VFX_ENTRIES: VfxDevEntry[] = [
     snowstorm,
     fireflies,
     sky,
+    screensmash,
+    bullettrail,
+    glassshatter,
+    cupbreak,
+    maskshatter,
+    candle,
+    dustmotes,
+    lightshafts,
 ];

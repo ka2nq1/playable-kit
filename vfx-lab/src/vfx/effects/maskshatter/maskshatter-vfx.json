@@ -1,0 +1,41 @@
+{
+    "$schema": "./config.ts (normalizeMaskShatterConfig)",
+    "$about": "A head mask bursting on a hit: the mask is frozen in its posed shape, cut into chunks and each chunk flies as a pure function of the time since the hit. Works on any mesh handed to setMask (skinned or not); without one it breaks a stand-in face shell. Data only; invalid values fall back to config.ts defaults with a console warning.",
+    "version": 1,
+
+    "enabled": true,
+    "pieces": 8,
+    "seed": 49734321,
+
+    "$burst": "Speeds are metres per second. alongShare is how much of the outward spread may point along the shot (0 = purely sideways), so pieces on the shooter's side never fly back at the camera; push carries all of them on along the shot.",
+    "burst": {
+        "speed": 2.2,
+        "alongShare": 0.25,
+        "push": 3.6,
+        "lift": 1.2,
+        "jitter": 0.45,
+        "spin": [6, 16]
+    },
+    "gravity": 9.8,
+
+    "$ground": "Ground height relative to the effect's origin, metres (a game passes its own per shot). Pieces rest restLift above it, on their centre. A bystander's head passed per shot is avoided: no piece moves towards it slower than avoidAwaySpeed.",
+    "floor": -1.6,
+    "restLift": 0.03,
+    "avoidAwaySpeed": 0.8,
+
+    "$standIn": "The face shell broken when no mask is given: half an ellipsoid facing local +Z, size = half-extents in metres.",
+    "standIn": {
+        "size": [0.1, 0.13, 0.11],
+        "segmentsAround": 20,
+        "segmentsDown": 14,
+        "color": "#d8d2c4",
+        "selfLight": 0.35
+    },
+
+    "$demo": "The loop start() plays (the lab, an editor tile): the shot along direction (local), the burst for duration seconds, then the intact mask for pause seconds.",
+    "demo": {
+        "direction": [0, 0, -1],
+        "duration": 1.4,
+        "pause": 0.6
+    }
+}

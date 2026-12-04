@@ -1,0 +1,32 @@
+{
+    "$schema": "./config.ts (normalizeGlassShatterConfig)",
+    "$about": "A pane bullets go through: each impact pre-fractures it (radial cracks + rings) into shards flown in the vertex shader; the hole's shards leave with the round and drop, the rest stays cracked. impact(point, direction) / burst(localPoint) fire, reset() makes it whole. Pane origin is its bottom centre, glass faces +z, burst() shoots along -z. Metres, world seconds.",
+    "version": 1,
+    "enabled": true,
+
+    "pane": {
+        "width": 1.4,
+        "height": 1.1
+    },
+
+    "break": {
+        "force": 1,
+        "hole": 0.25,
+        "drag": 70,
+        "chip": 1,
+        "crumble": 0,
+        "spray": 0
+    },
+
+    "look": {
+        "tint": "#a9cdd6",
+        "roughness": 2,
+        "sun": [8, 10, 4],
+        "opacity": 0.09,
+        "shardOpacity": 0.1
+    },
+
+    "time": {
+        "timeScale": 0.02
+    }
+}

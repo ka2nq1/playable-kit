@@ -1,0 +1,60 @@
+{
+    "$schema": "./config.ts (normalizeBulletTrailConfig)",
+    "$about": "A round's trail: hot core in a soft glow along the flown path, sparks it sheds, a wake of air around the round. Driven by the host with pose(path, travelled, worldTime, screenTime); the demo block is only the flight it shows on its own. Lengths in metres, times in world seconds. Presets: presets.ts.",
+    "version": 1,
+    "enabled": true,
+
+    "trail": {
+        "length": 40,
+        "gap": 0.03,
+        "width": 0.012,
+        "coreWidth": 0.3,
+        "taper": 1.4,
+        "coreColor": "#fff1d8",
+        "glowColor": "#ff8a3d",
+        "intensity": 1.1,
+        "glow": 0.7,
+        "fade": 1.6,
+        "headSoft": 0.06,
+        "breakup": 0.35,
+        "breakupScale": 0.8,
+        "shimmer": 1.5,
+        "wobble": 0.03,
+        "nearFade": 0.8,
+        "minScreenSize": 0.0016,
+        "segments": 72
+    },
+
+    "sparks": {
+        "enabled": true,
+        "density": 3,
+        "max": 160,
+        "size": [0.003, 0.009],
+        "life": [0.02, 0.07],
+        "speed": [0.5, 3],
+        "spread": 0.008,
+        "gravity": 3,
+        "color": "#ffa45a",
+        "intensity": 1.6,
+        "minScreenSize": 0.0018
+    },
+
+    "wake": {
+        "enabled": true,
+        "length": 0.45,
+        "radius": [0.006, 0.05],
+        "streaks": 7,
+        "twist": 0.6,
+        "sharpness": 5,
+        "intensity": 0.22,
+        "color": "#ffffff"
+    },
+
+    "demo": {
+        "distance": 12,
+        "speed": 600,
+        "timeScale": 0.02,
+        "pause": 0.4,
+        "round": true
+    }
+}

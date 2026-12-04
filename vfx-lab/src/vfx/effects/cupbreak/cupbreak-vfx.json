@@ -1,0 +1,97 @@
+{
+    "$schema": "./config.ts (normalizeCupBreakConfig)",
+    "$about": "A coffee cup a round goes through: pieces, coffee coronas tearing into threads and drops, a jet, a crown, crack squirts, spray and hand-placed leaks. A function of break age (scrubbable). Distances and speeds in the cup's own units (metres before its scale); times in world seconds unless marked screen. Defaults are the sniper playable's success cinematic.",
+    "version": 1,
+    "enabled": true,
+
+    "timing": {
+        "stage": 0,
+        "screenRate": 0.01,
+        "timeScale": 0.01,
+        "replayAfter": 4,
+        "bulletRadius": 0.0143
+    },
+
+    "shards": {
+        "hold": 0,
+        "force": 2.75,
+        "forceVariation": 1,
+        "spread": 111,
+        "radial": 0.7,
+        "dirYaw": -65,
+        "dirPitch": 59,
+        "spin": 8.9,
+        "gravity": 5.9,
+        "drag": 0
+    },
+
+    "exitShards": {
+        "reach": 0.027,
+        "hold": 1.31,
+        "timeScale": 0.01,
+        "force": 10,
+        "forceVariation": 1,
+        "spread": 0,
+        "radial": 1,
+        "dirYaw": 180,
+        "dirPitch": 90,
+        "spin": 60,
+        "gravity": 12,
+        "drag": 0
+    },
+
+    "coffee": {
+        "level": 0.89,
+        "fillRadius": 1.131,
+        "dropSize": 0.34
+    },
+
+    "splash": {
+        "time": 0.02,
+        "entryDelay": 0,
+        "exitDelay": 0.015,
+        "force": 0.65,
+        "crown": 1.9,
+        "crownRadius": 0.96,
+        "crownDrops": 0.86,
+        "corona": 1.47,
+        "jet": 3,
+        "spray": 3,
+        "drips": 0,
+        "holeFlow": 0
+    },
+
+    "cracks": {
+        "count": 3,
+        "force": 3,
+        "delay": 0,
+        "seamReach": 0.1,
+        "seamLeak": 0
+    },
+
+    "entry": {
+        "offset": 0.0004,
+        "plugAlong": -0.0173,
+        "plugSide": 0,
+        "plugUp": 0,
+        "plug": 0.1,
+        "depth": 0,
+        "corona": 0.84,
+        "angle": 56,
+        "yaw": -1,
+        "pitch": 11
+    },
+
+    "leaks": [],
+
+    "aim": {
+        "height": 0.045,
+        "side": 0,
+        "yaw": 0,
+        "pitch": 0
+    },
+
+    "preview": {
+        "scale": 1.828
+    }
+}

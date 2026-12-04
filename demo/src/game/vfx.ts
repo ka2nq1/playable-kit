@@ -20,6 +20,14 @@ import IceSurfaceC from "../controllers/VFX/IceSurfaceC";
 import SnowstormC from "../controllers/VFX/SnowstormC";
 import FirefliesC from "../controllers/VFX/FirefliesC";
 import SkyC from "../controllers/VFX/SkyC";
+import ScreenSmashC from "../controllers/VFX/ScreenSmashC";
+import BulletTrailC from "../controllers/VFX/BulletTrailC";
+import GlassShatterC from "../controllers/VFX/GlassShatterC";
+import CupBreakC from "../controllers/VFX/CupBreakC";
+import MaskShatterC from "../controllers/VFX/MaskShatterC";
+import CandleC from "../controllers/VFX/CandleC";
+import DustMotesC from "../controllers/VFX/DustMotesC";
+import LightShaftsC from "../controllers/VFX/LightShaftsC";
 
 export const MAP_VFX = [
     SkyC,
@@ -38,6 +46,14 @@ export const MAP_VFX = [
     IceSurfaceC,
     SnowstormC,
     FirefliesC,
+    ScreenSmashC,
+    BulletTrailC,
+    GlassShatterC,
+    CupBreakC,
+    MaskShatterC,
+    CandleC,
+    DustMotesC,
+    LightShaftsC,
 ];
 
 export { FirePitC, WaterRipplesC, WaterSplashC };

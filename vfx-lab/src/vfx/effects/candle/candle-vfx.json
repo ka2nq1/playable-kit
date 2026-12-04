@@ -1,0 +1,63 @@
+{
+    "$schema": "./config.ts (normalizeCandleConfig)",
+    "$about": "A candle flame that flickers, is blown out by a passing bullet's wake (candle bends, flame tears off) and leaves smoke. Closed-form in age: a host scrubs it with pose(worldAge, screenAge, worldTime); blowOut()/reset() fire and relight it. Blow-out values are the sniper playable's success cinematic; candle is the stand-in built when no real candle is attached. Metres; times on the smoke clock.",
+    "version": 1,
+    "enabled": true,
+
+    "candle": {
+        "height": 0.055,
+        "radius": 0.004,
+        "wickHeight": 0.006,
+        "wickRadius": 0.0006,
+        "color": "#f2e6d0",
+        "wickColor": "#1a1410"
+    },
+
+    "flame": {
+        "width": 0.024,
+        "height": 0.03,
+        "sink": 0.007,
+        "haloSize": 0.09,
+        "haloLift": 0.012
+    },
+
+    "blowout": {
+        "yaw": 90,
+        "candleBendAngle": 77,
+        "candleBendArc": 1,
+        "candleReturnTime": 0,
+        "bendAngle": 45,
+        "bendArc": 0,
+        "bendTime": 0.164,
+        "bendStretch": 0.35,
+        "fadeStart": 0.04,
+        "fadeTime": 0.06,
+        "smokeScreenRate": 0.45
+    },
+
+    "smoke": {
+        "intensity": 1,
+        "count": 160,
+        "jetShare": 0.4,
+        "jetEmit": 0.025,
+        "jetSpeed": [1.5, 11],
+        "wakeFade": 0.09,
+        "drag": 6,
+        "wispDuration": 2,
+        "rise": 0.07,
+        "buoyancy": 0.5,
+        "curl": 0.012,
+        "curlGrowth": 0.05,
+        "spread": 0.012,
+        "size": [0.003, 0.007],
+        "growth": 0.022,
+        "life": [1.2, 2.2],
+        "opacity": 0.6
+    },
+
+    "demo": {
+        "wait": 1.5,
+        "bulletTime": 0.0012,
+        "replay": 8
+    }
+}

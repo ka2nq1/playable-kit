@@ -8,6 +8,7 @@ One repository for everything a playable takes from us, copied into playables as
 | `vfx-lab/` | effects workbench; `vfx-lab/src/vfx/` is what playables copy | `vfx-lab/CLAUDE.md` |
 | `path-editor/` | three-path-editor source (tests, demo, build) | `path-editor/CLAUDE.md` |
 | `vfx/` | adapters that make lab effects editor map effects | `vfx/ADAPTER.md` |
+| `cinematic/` | projectile shot cinematics: runtime, the C editor, its own demo playable | `cinematic/README.md` |
 | `demo/` | a real playable built from the kit's files, published to GitHub Pages on every push | below |
 | `skills/`, `agents/`, `rules/` | Claude Code side | — |
 

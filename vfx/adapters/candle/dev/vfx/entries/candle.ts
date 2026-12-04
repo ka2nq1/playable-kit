@@ -1,0 +1,56 @@
+import { vfxEntry } from "../../kit/vfxEntry";
+import CandleC from "../../../src/controllers/VFX/CandleC";
+import labConfig from "../../../src/vfx/effects/candle/candle-vfx.json";
+
+const unit = { min: 0, max: 1, step: 0.01 };
+const smokeTime = { min: 0, max: 1, step: 0.005 };
+
+export default vfxEntry(CandleC, {
+    label: "Candle",
+    group: "Weapons",
+    hint: "flame blown out by a bullet's wake, smoke · fired by gameplay",
+    defaults: labConfig,
+    schema: {
+        "candle.height": { min: 0.01, max: 0.3, step: 0.001 },
+        "candle.radius": { min: 0.001, max: 0.014, step: 0.0005 },
+        "candle.wickHeight": { min: 0.001, max: 0.02, step: 0.0005 },
+        "candle.wickRadius": { min: 0.0002, max: 0.003, step: 0.0001 },
+        "flame.width": { min: 0.004, max: 0.1, step: 0.001 },
+        "flame.height": { min: 0.005, max: 0.1, step: 0.001 },
+        "flame.sink": { min: 0, max: 0.03, step: 0.0005 },
+        "flame.haloSize": { min: 0, max: 0.3, step: 0.005 },
+        "flame.haloLift": { min: -0.05, max: 0.05, step: 0.001 },
+        "blowout.yaw": { min: -180, max: 180, step: 1, label: "bullet yaw, deg" },
+        "blowout.candleBendAngle": { min: 0, max: 120, step: 1 },
+        "blowout.candleBendArc": unit,
+        "blowout.candleReturnTime": { min: 0, max: 3, step: 0.01 },
+        "blowout.bendAngle": { min: 0, max: 120, step: 1 },
+        "blowout.bendArc": unit,
+        "blowout.bendTime": { min: 0, max: 1, step: 0.001 },
+        "blowout.bendStretch": { min: 0, max: 2, step: 0.01 },
+        "blowout.fadeStart": smokeTime,
+        "blowout.fadeTime": smokeTime,
+        "blowout.smokeScreenRate": { min: 0, max: 2, step: 0.01 },
+        "smoke.intensity": { min: 0, max: 4, step: 0.05 },
+        "smoke.count": { min: 8, max: 1024, step: 1 },
+        "smoke.jetShare": unit,
+        "smoke.jetEmit": { min: 0, max: 0.5, step: 0.005 },
+        "smoke.jetSpeed": { min: 0, max: 40, step: 0.1 },
+        "smoke.wakeFade": { min: 0.005, max: 1, step: 0.005 },
+        "smoke.drag": { min: 0.1, max: 30, step: 0.1 },
+        "smoke.wispDuration": { min: 0, max: 8, step: 0.05 },
+        "smoke.rise": { min: 0, max: 0.5, step: 0.005 },
+        "smoke.buoyancy": { min: -1, max: 3, step: 0.01 },
+        "smoke.curl": { min: 0, max: 0.1, step: 0.001 },
+        "smoke.curlGrowth": { min: 0, max: 0.3, step: 0.002 },
+        "smoke.spread": { min: 0, max: 0.1, step: 0.001 },
+        "smoke.size": { min: 0.0005, max: 0.05, step: 0.0005 },
+        "smoke.growth": { min: 0, max: 0.2, step: 0.001 },
+        "smoke.life": { min: 0.1, max: 8, step: 0.05 },
+        "smoke.opacity": unit,
+        "demo.wait": { min: 0, max: 10, step: 0.1 },
+        "demo.bulletTime": { min: 0, max: 1, step: 0.0001, label: "bullet time (world s per screen s)" },
+        "demo.replay": { min: 0.5, max: 30, step: 0.1 },
+    },
+    preview: { camera: { position: [0.17, 0.1, 0.24], target: [0, 0.055, 0] } },
+});

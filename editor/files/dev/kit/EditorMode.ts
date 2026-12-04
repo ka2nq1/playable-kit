@@ -27,6 +27,7 @@ import type { VfxDevEntry } from "./registry";
 import { defaultsFor, defaultsPath } from "./defaults";
 import { disableSaving, saveJsonToProject, savingDisabled } from "./devSave";
 import { buildTuneTab } from "./panels/tuneTab";
+import { buildRouteObjectPicker } from "./panels/routeObjectPicker";
 import { PanelPopout } from "./popout";
 import { NamedPointKeeper } from "./NamedPointKeeper";
 import { VfxPreviewer } from "./preview";
@@ -34,12 +35,23 @@ import { VfxView } from "./views/vfxView";
 
 /** Live readouts refresh at this interval, in seconds. */
 const REFRESH_INTERVAL = 0.25;
+/**
+ * OrbitControls pans and dollies in proportion to the camera–pivot distance, and the pivot lands on
+ * the surface under the pointer — so right at a wall (or inside one, where the game camera often
+ * opens) every step shrinks to nothing. The pivot is kept at least this far ahead of the camera.
+ */
+const PIVOT_MIN_DISTANCE = 4;
+/** Shift held while dragging or scrolling multiplies the pan and zoom steps. */
+const SHIFT_PAN_BOOST = 5;
+const SHIFT_ZOOM_BOOST = 4;
+const viewDirection = new Vector3();
 const ONE_SHOT_KEY = "vfx";
 
 const SHORTCUTS: ReadonlyArray<[string, string]> = [
     ["V", "open / close the editor"],
     ["Click", "select a point"],
     ["Drag", "orbit · right-drag pans · wheel zooms"],
+    ["Shift+right-drag / wheel", "faster pan / zoom"],
     ["R", "move ↔ rotate gizmo"],
     ["G", "show / hide gizmos"],
     ["Shift+click", "add a point to the selected route"],
@@ -138,7 +150,7 @@ export class EditorMode {
             // The playable's HUD covers the canvas and would swallow every press.
             isolateUi: true,
             cameraControls: this.orbit,
-            pivotUnderPointer: true,
+            pivotUnderPointer: { minDistance: PIVOT_MIN_DISTANCE },
             // Game cameras are usually parented to a rig that writes them every frame.
             detachCamera: true,
             grid: { size: 200, divisions: 40 },
@@ -188,6 +200,9 @@ export class EditorMode {
             visuals: false,
             ...config.panel,
         });
+        if (config.routeObjects) {
+            scene.insertBefore(buildRouteObjectPicker(editor, config.routeObjects, (base) => nextId(editor, base)), host);
+        }
 
         // ---- VFX ------------------------------------------------------------------------------
         const vfx = shell.addSection("vfx", "VFX", () => this.vfxView?.render());
@@ -369,7 +384,24 @@ export class EditorMode {
         orbit.minDistance = 0.3;
         orbit.maxDistance = 500;
         orbit.enabled = false; // switched on with the mode
+        // Capture listeners on the same element run before OrbitControls' own, so the speed is set
+        // for the very event it is about to handle.
+        const { panSpeed, zoomSpeed } = orbit;
+        const boost = (event: PointerEvent | WheelEvent) => {
+            orbit.panSpeed = event.shiftKey ? panSpeed * SHIFT_PAN_BOOST : panSpeed;
+            orbit.zoomSpeed = event.shiftKey ? zoomSpeed * SHIFT_ZOOM_BOOST : zoomSpeed;
+        };
+        for (const type of ["pointerdown", "pointermove", "wheel"] as const) {
+            domElement.addEventListener(type, boost, { capture: true, passive: true });
+        }
         return orbit;
+    }
+
+    /** Pushes the pivot ahead along the view, so zooming in keeps flying forward instead of stalling. */
+    private keepPivotAhead(orbit: OrbitControls, camera: Camera): void {
+        if (camera.position.distanceTo(orbit.target) >= PIVOT_MIN_DISTANCE) return;
+        camera.getWorldDirection(viewDirection);
+        orbit.target.copy(camera.position).addScaledVector(viewDirection, PIVOT_MIN_DISTANCE);
     }
 
     private save(file: string, json: string): Promise<void> {
@@ -398,7 +430,10 @@ export class EditorMode {
             }
         }
 
-        this.orbit?.update();
+        if (this.orbit) {
+            this.keepPivotAhead(this.orbit, camera);
+            this.orbit.update();
+        }
         this.editor.update(dt);
         for (const entry of this.config.vfx) entry.tick(dt);
         this.previewer.tick(dt);

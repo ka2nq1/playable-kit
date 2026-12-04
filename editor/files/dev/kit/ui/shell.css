@@ -523,3 +523,43 @@ html.kit-popout body {
     height: 100%;
     background: #120f0e;
 }
+
+.kit-route-object {
+    margin: 0 0 16px;
+}
+
+.kit-route-object .kit-group-title {
+    margin-top: 0;
+}
+
+.kit-route-name {
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.kit-route-label {
+    min-width: 72px;
+    color: var(--kit-muted);
+    font-size: 12px;
+}
+
+.kit-route-object .kit-row[hidden] {
+    display: none;
+}
+
+.kit-route-object select {
+    flex: 1;
+    min-width: 140px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--kit-line);
+    border-radius: 8px;
+    background: var(--kit-raised);
+    color: var(--kit-text);
+    font: inherit;
+    font-size: 12px;
+}
+
+.kit-route-object select:disabled {
+    opacity: 0.5;
+}

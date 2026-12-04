@@ -1,0 +1,12 @@
+export * from "./types";
+export * from "./host";
+export * from "./easing";
+export { ProjectilePath } from "./ProjectilePath";
+export { ShotTimeline, createCameraPose, createProjectileFrame, frameToWorld, worldToFrame } from "./ShotTimeline";
+export type { CameraPose, ProjectileFrame, ObjectLocator } from "./ShotTimeline";
+export { CinematicCast, staticView, toTuple } from "./CinematicCast";
+export type { CastEntry } from "./CinematicCast";
+export { CinematicPlayer } from "./CinematicPlayer";
+export type { CinematicCallbacks } from "./CinematicPlayer";
+export { ParticleBurst, CinematicOverlay } from "./CinematicVfx";
+export type { CinematicBurst } from "./CinematicVfx";
