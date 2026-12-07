@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
+    "id": "kit-editor",
+    "name": "Kit editor (V)",
+    "version": "0.3.0",
+    "summary": "In-game editor for 3D playables: routes and markers, a grid of placeable map VFX with live previews, a Tune tab. Opens with V in its own window.",
+    "kind": "editor",
+    "tags": ["editor", "markers", "routes", "map-vfx", "tuning"],
+    "compat": { "three": ">=0.184", "playable_template": "3D" },
+    "requires": ["path-editor"],
+    "suggests": ["vfx-lab"],
+    "docs": { "integration": "INTEGRATION.md", "changelog": "../CHANGELOG.md" },
+    "demo": { "dir": "../demo", "build": "npm run build", "out": "dist", "env": { "DEMO_BASE": "./" } },
+    "files": [
+        { "from": "files", "to": "", "exclude": ["src/vendor/three-path-editor", "dev/vendor/three-path-editor"] }
+    ],
+    "scaffold": [{ "from": "templates", "to": "" }],
+    "next": [
+        "Follow INTEGRATION.md from step 2: tsconfig and Vite root, vite.config.js plugin, the kit host (setKitHost), dev/editor.config.ts, toggle key.",
+        "Map effects come from vfx-lab adapters: toolhub add vfx-lab=adapter/<id>."
+    ]
+}

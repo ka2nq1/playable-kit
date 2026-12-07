@@ -4,36 +4,16 @@
  * Adding a new effect is two steps: write a handle like `createFirePitLabEffect` that wraps your
  * effect and declares its controls, then add one entry here. Nothing else in the lab needs to
  * know the effect exists — the picker, the panel and the stats line all come from this list.
+ *
+ * Handles are found by file (`import.meta.glob`) rather than imported: a playable that installs
+ * the lab with only some effects (ToolHub) has only those handle files, and an entry whose file is
+ * missing drops out of the list instead of breaking the build.
  */
 
 import type { Object3D } from "three";
 import type { Environment } from "./Environment";
 import type { LabApp } from "./LabApp";
 import type { ControlPanel } from "./ui/ControlPanel";
-import { createFirePitLabEffect } from "./effects/firePitLabEffect";
-import { createFirefliesLabEffect } from "./effects/firefliesLabEffect";
-import { createWaterLabEffect } from "./effects/waterLabEffect";
-import { createWaterFogLabEffect } from "./effects/waterFogLabEffect";
-import { createWaterSurfaceLabEffect } from "./effects/waterSurfaceLabEffect";
-import { createSwampBubblesLabEffect } from "./effects/swampBubblesLabEffect";
-import { createWaterSplashLabEffect } from "./effects/waterSplashLabEffect";
-import { createLavaSurfaceLabEffect } from "./effects/lavaSurfaceLabEffect";
-import { createLavaImpactLabEffect } from "./effects/lavaImpactLabEffect";
-import { createGlowingCracksLabEffect } from "./effects/glowingCracksLabEffect";
-import { createRisingEmbersLabEffect } from "./effects/risingEmbersLabEffect";
-import { createSmokeWispsLabEffect } from "./effects/smokeWispsLabEffect";
-import { createHeatDistortionLabEffect } from "./effects/heatDistortionLabEffect";
-import { createIceSurfaceLabEffect } from "./effects/iceSurfaceLabEffect";
-import { createSnowstormLabEffect } from "./effects/snowstormLabEffect";
-import { createSkyLabEffect } from "./effects/skyLabEffect";
-import { createScreenSmashLabEffect } from "./effects/screenSmashLabEffect";
-import { createBulletTrailLabEffect } from "./effects/bulletTrailLabEffect";
-import { createGlassShatterLabEffect } from "./effects/glassShatterLabEffect";
-import { createCupBreakLabEffect } from "./effects/cupBreakLabEffect";
-import { createCandleLabEffect } from "./effects/candleLabEffect";
-import { createMaskShatterLabEffect } from "./effects/maskShatterLabEffect";
-import { createDustMotesLabEffect } from "./effects/dustMotesLabEffect";
-import { createLightShaftsLabEffect } from "./effects/lightShaftsLabEffect";
 
 /**
  * What the lab hands an effect at creation.
@@ -84,173 +64,184 @@ export interface LabEffectEntry {
     create(ctx: LabEffectContext): LabEffectHandle;
 }
 
-export const EFFECTS: readonly LabEffectEntry[] = [
+type LabEffectFactory = (ctx: LabEffectContext) => LabEffectHandle;
+type LabEffectSlot = Omit<LabEffectEntry, "create"> & { create: LabEffectFactory | undefined };
+
+const handles = import.meta.glob<Record<string, LabEffectFactory>>("./effects/*LabEffect.ts", { eager: true });
+
+function handle(file: string, factory: string): LabEffectFactory | undefined {
+    return handles[`./effects/${file}.ts`]?.[factory];
+}
+
+const ALL: readonly LabEffectSlot[] = [
     {
         id: "firepit",
         label: "Fire pit",
         hint: "sparks / embers / smoke",
         group: "Fire & lava",
-        create: createFirePitLabEffect,
+        create: handle("firePitLabEffect", "createFirePitLabEffect"),
     },
     {
         id: "lavasurface",
         label: "Lava surface",
         hint: "animated shader",
         group: "Fire & lava",
-        create: createLavaSurfaceLabEffect,
+        create: handle("lavaSurfaceLabEffect", "createLavaSurfaceLabEffect"),
     },
     {
         id: "lavaimpact",
         label: "Lava impact",
         hint: "molten burst",
         group: "Fire & lava",
-        create: createLavaImpactLabEffect,
+        create: handle("lavaImpactLabEffect", "createLavaImpactLabEffect"),
     },
     {
         id: "heatdistortion",
         label: "Heat distortion",
         hint: "refracting hot air",
         group: "Fire & lava",
-        create: createHeatDistortionLabEffect,
+        create: handle("heatDistortionLabEffect", "createHeatDistortionLabEffect"),
     },
     {
         id: "glowingcracks",
         label: "Glowing cracks",
         hint: "procedural fracture shader",
         group: "Fire & lava",
-        create: createGlowingCracksLabEffect,
+        create: handle("glowingCracksLabEffect", "createGlowingCracksLabEffect"),
     },
     {
         id: "water",
         label: "Water ripples",
         hint: "expanding rings on the surface",
         group: "Water",
-        create: createWaterLabEffect,
+        create: handle("waterLabEffect", "createWaterLabEffect"),
     },
     {
         id: "watersurface",
         label: "Water surface",
         hint: "animated shader",
         group: "Water",
-        create: createWaterSurfaceLabEffect,
+        create: handle("waterSurfaceLabEffect", "createWaterSurfaceLabEffect"),
     },
     {
         id: "watersplash",
         label: "Water splash",
         hint: "impact burst",
         group: "Water",
-        create: createWaterSplashLabEffect,
+        create: handle("waterSplashLabEffect", "createWaterSplashLabEffect"),
     },
     {
         id: "waterfog",
         label: "Water fog",
         hint: "drifting surface mist",
         group: "Water",
-        create: createWaterFogLabEffect,
+        create: handle("waterFogLabEffect", "createWaterFogLabEffect"),
     },
     {
         id: "swampbubbles",
         label: "Swamp bubbles",
         hint: "surface gas",
         group: "Water",
-        create: createSwampBubblesLabEffect,
+        create: handle("swampBubblesLabEffect", "createSwampBubblesLabEffect"),
     },
     {
         id: "icesurface",
         label: "Ice surface",
         hint: "transparency, refraction, frost",
         group: "Ice",
-        create: createIceSurfaceLabEffect,
+        create: handle("iceSurfaceLabEffect", "createIceSurfaceLabEffect"),
     },
     {
         id: "snowstorm",
         label: "Snowstorm",
         hint: "localized drifting blizzard",
         group: "Ice",
-        create: createSnowstormLabEffect,
+        create: handle("snowstormLabEffect", "createSnowstormLabEffect"),
     },
     {
         id: "risingembers",
         label: "Rising embers",
         hint: "ambient heat column",
         group: "Ambient",
-        create: createRisingEmbersLabEffect,
+        create: handle("risingEmbersLabEffect", "createRisingEmbersLabEffect"),
     },
     {
         id: "smokewisps",
         label: "Smoke wisps",
         hint: "rising strands",
         group: "Ambient",
-        create: createSmokeWispsLabEffect,
+        create: handle("smokeWispsLabEffect", "createSmokeWispsLabEffect"),
     },
     {
         id: "fireflies",
         label: "Fireflies",
         hint: "ambient drifting lights",
         group: "Ambient",
-        create: createFirefliesLabEffect,
+        create: handle("firefliesLabEffect", "createFirefliesLabEffect"),
     },
     {
         id: "dustmotes",
         label: "Dust motes",
         hint: "dust hanging in the air, scope-aware",
         group: "Ambient",
-        create: createDustMotesLabEffect,
+        create: handle("dustMotesLabEffect", "createDustMotesLabEffect"),
     },
     {
         id: "lightshafts",
         label: "Light shafts",
         hint: "sun shafts out of an alley + ground pool",
         group: "Ambient",
-        create: createLightShaftsLabEffect,
+        create: handle("lightShaftsLabEffect", "createLightShaftsLabEffect"),
     },
     {
         id: "screensmash",
         label: "Screen smash",
         hint: "ball through a big LED screen",
         group: "Impacts",
-        create: createScreenSmashLabEffect,
+        create: handle("screenSmashLabEffect", "createScreenSmashLabEffect"),
     },
     {
         id: "glassshatter",
         label: "Glass shatter",
         hint: "pane a round goes through",
         group: "Impacts",
-        create: createGlassShatterLabEffect,
+        create: handle("glassShatterLabEffect", "createGlassShatterLabEffect"),
     },
     {
         id: "cupbreak",
         label: "Cup break",
         hint: "round through a coffee cup",
         group: "Impacts",
-        create: createCupBreakLabEffect,
+        create: handle("cupBreakLabEffect", "createCupBreakLabEffect"),
     },
     {
         id: "maskshatter",
         label: "Mask shatter",
         hint: "head mask bursting into chunks",
         group: "Impacts",
-        create: createMaskShatterLabEffect,
+        create: handle("maskShatterLabEffect", "createMaskShatterLabEffect"),
     },
     {
         id: "bullettrail",
         label: "Bullet trail",
         hint: "hot streak, sparks, air wake",
         group: "Weapons",
-        create: createBulletTrailLabEffect,
+        create: handle("bulletTrailLabEffect", "createBulletTrailLabEffect"),
     },
     {
         id: "candle",
         label: "Candle",
         hint: "flame blown out by a bullet, smoke",
         group: "Weapons",
-        create: createCandleLabEffect,
+        create: handle("candleLabEffect", "createCandleLabEffect"),
     },
     {
         id: "sky",
         label: "Sky & atmosphere",
         hint: "procedural sky, weather, day/night",
         group: "Sky",
-        create: createSkyLabEffect,
+        create: handle("skyLabEffect", "createSkyLabEffect"),
     },
 ];
+
+export const EFFECTS: readonly LabEffectEntry[] = ALL.filter((e): e is LabEffectEntry => e.create !== undefined);

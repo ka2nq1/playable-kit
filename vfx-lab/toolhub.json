@@ -1,0 +1,1390 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
+    "id": "vfx-lab",
+    "name": "VFX Lab",
+    "version": "0.3.0",
+    "summary": "Hand-written three.js effects for playables, a lab to tune them live, and adapters that make them placeable map effects in the kit editor.",
+    "kind": "runtime",
+    "tags": [
+        "vfx",
+        "particles",
+        "shader",
+        "three"
+    ],
+    "compat": {
+        "three": ">=0.184"
+    },
+    "docs": {
+        "readme": "README.md",
+        "integration": "INTEGRATION.md",
+        "extra": [
+            "../vfx/ADAPTER.md"
+        ]
+    },
+    "demo": {
+        "dir": ".",
+        "build": "npm run build",
+        "out": "dist"
+    },
+    "shortFamily": "effect",
+    "suggests": [
+        "kit-editor"
+    ],
+    "modules": {
+        "core": {
+            "summary": "Shared particle machinery every effect imports (pooling, renderers, textures, curves)",
+            "group": "Base",
+            "files": [
+                {
+                    "from": "src/vfx/core",
+                    "to": "src/vfx/core"
+                }
+            ]
+        },
+        "lab": {
+            "summary": "The lab itself, inside the playable: tools/vfx-lab, tunes the game's own src/vfx effects",
+            "group": "Base",
+            "files": [
+                {
+                    "from": "index.html",
+                    "to": "tools/vfx-lab/index.html"
+                },
+                {
+                    "from": "src/main.ts",
+                    "to": "tools/vfx-lab/src/main.ts"
+                },
+                {
+                    "from": "src/lab",
+                    "to": "tools/vfx-lab/src/lab",
+                    "exclude": [
+                        "effects",
+                        "SkyPreviewRig.ts",
+                        "skyPresetStore.ts",
+                        "SnowstormPreviewRig.ts",
+                        "UnderIceScene.ts"
+                    ]
+                },
+                {
+                    "from": "toolhub/lab.vite.config.ts",
+                    "to": "tools/vfx-lab/vite.config.ts"
+                }
+            ],
+            "requires": [
+                "core"
+            ],
+            "default": true
+        },
+        "effect/bullettrail": {
+            "summary": "Bullet trail — hot streak, sparks, air wake",
+            "group": "Weapons",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/bullettrail",
+                    "to": "src/vfx/effects/bullettrail"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/bullettrail": {
+            "summary": "Bullet trail as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/bullettrail/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/bullettrail/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/bullettrail",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/bullettrail": {
+            "summary": "Bullet trail in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/bulletTrailLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/bulletTrailLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/bullettrail"
+            ],
+            "auto": [
+                "lab",
+                "effect/bullettrail"
+            ]
+        },
+        "effect/candle": {
+            "summary": "Candle — flame blown out by a bullet, smoke",
+            "group": "Weapons",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/candle",
+                    "to": "src/vfx/effects/candle"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/candle": {
+            "summary": "Candle as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/candle/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/candle/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/candle",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/candle": {
+            "summary": "Candle in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/candleLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/candleLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/candle"
+            ],
+            "auto": [
+                "lab",
+                "effect/candle"
+            ]
+        },
+        "effect/cupbreak": {
+            "summary": "Cup break — round through a coffee cup",
+            "group": "Impacts",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/cupbreak",
+                    "to": "src/vfx/effects/cupbreak"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/cupbreak": {
+            "summary": "Cup break as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/cupbreak/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/cupbreak/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/cupbreak",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/cupbreak": {
+            "summary": "Cup break in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/cupBreakLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/cupBreakLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/cupbreak"
+            ],
+            "auto": [
+                "lab",
+                "effect/cupbreak"
+            ]
+        },
+        "effect/dustmotes": {
+            "summary": "Dust motes — dust hanging in the air, scope-aware",
+            "group": "Ambient",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/dustmotes",
+                    "to": "src/vfx/effects/dustmotes"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/dustmotes": {
+            "summary": "Dust motes as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/dustmotes/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/dustmotes/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/dustmotes",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/dustmotes": {
+            "summary": "Dust motes in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/dustMotesLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/dustMotesLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/dustmotes"
+            ],
+            "auto": [
+                "lab",
+                "effect/dustmotes"
+            ]
+        },
+        "effect/fireflies": {
+            "summary": "Fireflies — ambient drifting lights",
+            "group": "Ambient",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/fireflies",
+                    "to": "src/vfx/effects/fireflies"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/fireflies": {
+            "summary": "Fireflies as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/fireflies/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/fireflies/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/fireflies",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/fireflies.json",
+                    "to": "src/resources/editor/defaults/fireflies.json"
+                }
+            ]
+        },
+        "lab/fireflies": {
+            "summary": "Fireflies in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/firefliesLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/firefliesLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/fireflies"
+            ],
+            "auto": [
+                "lab",
+                "effect/fireflies"
+            ]
+        },
+        "effect/firepit": {
+            "summary": "Fire pit — sparks / embers / smoke",
+            "group": "Fire & lava",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/firepit",
+                    "to": "src/vfx/effects/firepit"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/firepit": {
+            "summary": "Fire pit as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/firepit/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/firepit/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/firepit",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/firepit.json",
+                    "to": "src/resources/editor/defaults/firepit.json"
+                }
+            ]
+        },
+        "lab/firepit": {
+            "summary": "Fire pit in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/firePitLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/firePitLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/firepit"
+            ],
+            "auto": [
+                "lab",
+                "effect/firepit"
+            ]
+        },
+        "effect/glassshatter": {
+            "summary": "Glass shatter — pane a round goes through",
+            "group": "Impacts",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/glassshatter",
+                    "to": "src/vfx/effects/glassshatter"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/glassshatter": {
+            "summary": "Glass shatter as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glassshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glassshatter/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/glassshatter",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/glassshatter": {
+            "summary": "Glass shatter in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/glassShatterLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/glassShatterLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/glassshatter"
+            ],
+            "auto": [
+                "lab",
+                "effect/glassshatter"
+            ]
+        },
+        "effect/glowingcracks": {
+            "summary": "Glowing cracks — procedural fracture shader",
+            "group": "Fire & lava",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/glowingcracks",
+                    "to": "src/vfx/effects/glowingcracks"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/glowingcracks": {
+            "summary": "Glowing cracks as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glowingcracks/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glowingcracks/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/glowingcracks",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/glowingcracks.json",
+                    "to": "src/resources/editor/defaults/glowingcracks.json"
+                }
+            ]
+        },
+        "lab/glowingcracks": {
+            "summary": "Glowing cracks in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/glowingCracksLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/glowingCracksLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/glowingcracks"
+            ],
+            "auto": [
+                "lab",
+                "effect/glowingcracks"
+            ]
+        },
+        "effect/heatdistortion": {
+            "summary": "Heat distortion — refracting hot air",
+            "group": "Fire & lava",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/heatdistortion",
+                    "to": "src/vfx/effects/heatdistortion"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/heatdistortion": {
+            "summary": "Heat distortion as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/heatdistortion/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/heatdistortion/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/heatdistortion",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/heatdistortion.json",
+                    "to": "src/resources/editor/defaults/heatdistortion.json"
+                }
+            ]
+        },
+        "lab/heatdistortion": {
+            "summary": "Heat distortion in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/heatDistortionLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/heatDistortionLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/heatdistortion"
+            ],
+            "auto": [
+                "lab",
+                "effect/heatdistortion"
+            ]
+        },
+        "effect/icesurface": {
+            "summary": "Ice surface — transparency, refraction, frost",
+            "group": "Ice",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/icesurface",
+                    "to": "src/vfx/effects/icesurface"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/icesurface": {
+            "summary": "Ice surface as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/icesurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/icesurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/icesurface",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/icesurface.json",
+                    "to": "src/resources/editor/defaults/icesurface.json"
+                }
+            ]
+        },
+        "lab/icesurface": {
+            "summary": "Ice surface in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/iceSurfaceLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/iceSurfaceLabEffect.ts"
+                },
+                {
+                    "from": "src/lab/UnderIceScene.ts",
+                    "to": "tools/vfx-lab/src/lab/UnderIceScene.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/icesurface"
+            ],
+            "auto": [
+                "lab",
+                "effect/icesurface"
+            ]
+        },
+        "effect/lavaimpact": {
+            "summary": "Lava impact — molten burst",
+            "group": "Fire & lava",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/lavaimpact",
+                    "to": "src/vfx/effects/lavaimpact"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/lavaimpact": {
+            "summary": "Lava impact as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavaimpact/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavaimpact/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/lavaimpact",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavaimpact.json",
+                    "to": "src/resources/editor/defaults/lavaimpact.json"
+                }
+            ]
+        },
+        "lab/lavaimpact": {
+            "summary": "Lava impact in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/lavaImpactLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/lavaImpactLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/lavaimpact",
+                "effect/lavasurface"
+            ],
+            "auto": [
+                "lab",
+                "effect/lavaimpact"
+            ]
+        },
+        "effect/lavasurface": {
+            "summary": "Lava surface — animated shader",
+            "group": "Fire & lava",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/lavasurface",
+                    "to": "src/vfx/effects/lavasurface"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/lavasurface": {
+            "summary": "Lava surface as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavasurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavasurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/lavasurface",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavasurface.json",
+                    "to": "src/resources/editor/defaults/lavasurface.json"
+                }
+            ]
+        },
+        "lab/lavasurface": {
+            "summary": "Lava surface in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/lavaSurfaceLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/lavaSurfaceLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/lavasurface"
+            ],
+            "auto": [
+                "lab",
+                "effect/lavasurface"
+            ]
+        },
+        "effect/lightshafts": {
+            "summary": "Light shafts — sun shafts out of an alley + ground pool",
+            "group": "Ambient",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/lightshafts",
+                    "to": "src/vfx/effects/lightshafts"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/lightshafts": {
+            "summary": "Light shafts as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lightshafts/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lightshafts/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/lightshafts",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/lightshafts": {
+            "summary": "Light shafts in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/lightShaftsLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/lightShaftsLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/lightshafts"
+            ],
+            "auto": [
+                "lab",
+                "effect/lightshafts"
+            ]
+        },
+        "effect/maskshatter": {
+            "summary": "Mask shatter — head mask bursting into chunks",
+            "group": "Impacts",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/maskshatter",
+                    "to": "src/vfx/effects/maskshatter"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/maskshatter": {
+            "summary": "Mask shatter as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/maskshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/maskshatter/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/maskshatter",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/maskshatter": {
+            "summary": "Mask shatter in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/maskShatterLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/maskShatterLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/maskshatter"
+            ],
+            "auto": [
+                "lab",
+                "effect/maskshatter"
+            ]
+        },
+        "effect/risingembers": {
+            "summary": "Rising embers — ambient heat column",
+            "group": "Ambient",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/risingembers",
+                    "to": "src/vfx/effects/risingembers"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/risingembers": {
+            "summary": "Rising embers as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/risingembers/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/risingembers/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/risingembers",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/risingembers.json",
+                    "to": "src/resources/editor/defaults/risingembers.json"
+                }
+            ]
+        },
+        "lab/risingembers": {
+            "summary": "Rising embers in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/risingEmbersLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/risingEmbersLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/risingembers"
+            ],
+            "auto": [
+                "lab",
+                "effect/risingembers"
+            ]
+        },
+        "effect/screensmash": {
+            "summary": "Screen smash — ball through a big LED screen",
+            "group": "Impacts",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/screensmash",
+                    "to": "src/vfx/effects/screensmash"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/screensmash": {
+            "summary": "Screen smash as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/screensmash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/screensmash/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/screensmash",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/screensmash": {
+            "summary": "Screen smash in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/screenSmashLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/screenSmashLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/screensmash"
+            ],
+            "auto": [
+                "lab",
+                "effect/screensmash"
+            ]
+        },
+        "effect/sky": {
+            "summary": "Sky & atmosphere — procedural sky, weather, day/night",
+            "group": "Sky",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/sky",
+                    "to": "src/vfx/effects/sky"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/sky": {
+            "summary": "Sky & atmosphere as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/sky/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/sky/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/sky",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/sky.json",
+                    "to": "src/resources/editor/defaults/sky.json"
+                }
+            ]
+        },
+        "lab/sky": {
+            "summary": "Sky & atmosphere in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/skyLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/skyLabEffect.ts"
+                },
+                {
+                    "from": "src/lab/SkyPreviewRig.ts",
+                    "to": "tools/vfx-lab/src/lab/SkyPreviewRig.ts"
+                },
+                {
+                    "from": "src/lab/skyPresetStore.ts",
+                    "to": "tools/vfx-lab/src/lab/skyPresetStore.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/sky"
+            ],
+            "auto": [
+                "lab",
+                "effect/sky"
+            ]
+        },
+        "effect/smokewisps": {
+            "summary": "Smoke wisps — rising strands",
+            "group": "Ambient",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/smokewisps",
+                    "to": "src/vfx/effects/smokewisps"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/smokewisps": {
+            "summary": "Smoke wisps as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/smokewisps/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/smokewisps/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/smokewisps",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/smokewisps.json",
+                    "to": "src/resources/editor/defaults/smokewisps.json"
+                }
+            ]
+        },
+        "lab/smokewisps": {
+            "summary": "Smoke wisps in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/smokeWispsLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/smokeWispsLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/smokewisps"
+            ],
+            "auto": [
+                "lab",
+                "effect/smokewisps"
+            ]
+        },
+        "effect/snowstorm": {
+            "summary": "Snowstorm — localized drifting blizzard",
+            "group": "Ice",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/snowstorm",
+                    "to": "src/vfx/effects/snowstorm"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/snowstorm": {
+            "summary": "Snowstorm as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/snowstorm/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/snowstorm/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/snowstorm",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/snowstorm.json",
+                    "to": "src/resources/editor/defaults/snowstorm.json"
+                }
+            ]
+        },
+        "lab/snowstorm": {
+            "summary": "Snowstorm in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/snowstormLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/snowstormLabEffect.ts"
+                },
+                {
+                    "from": "src/lab/SnowstormPreviewRig.ts",
+                    "to": "tools/vfx-lab/src/lab/SnowstormPreviewRig.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/snowstorm"
+            ],
+            "auto": [
+                "lab",
+                "effect/snowstorm"
+            ]
+        },
+        "effect/swampbubbles": {
+            "summary": "Swamp bubbles — surface gas",
+            "group": "Water",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/swampbubbles",
+                    "to": "src/vfx/effects/swampbubbles"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/swampbubbles": {
+            "summary": "Swamp bubbles as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/swampbubbles/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/swampbubbles/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/swampbubbles",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/swampbubbles.json",
+                    "to": "src/resources/editor/defaults/swampbubbles.json"
+                }
+            ]
+        },
+        "lab/swampbubbles": {
+            "summary": "Swamp bubbles in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/swampBubblesLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/swampBubblesLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/swampbubbles"
+            ],
+            "auto": [
+                "lab",
+                "effect/swampbubbles"
+            ]
+        },
+        "effect/water": {
+            "summary": "Water ripples — expanding rings on the surface",
+            "group": "Water",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/water",
+                    "to": "src/vfx/effects/water"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/water": {
+            "summary": "Water ripples as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/water/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/water/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/water",
+                "tool:kit-editor"
+            ]
+        },
+        "lab/water": {
+            "summary": "Water ripples in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/waterLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/waterLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/water"
+            ],
+            "auto": [
+                "lab",
+                "effect/water"
+            ]
+        },
+        "effect/waterfog": {
+            "summary": "Water fog — drifting surface mist",
+            "group": "Water",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/waterfog",
+                    "to": "src/vfx/effects/waterfog"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/waterfog": {
+            "summary": "Water fog as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/waterfog/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/waterfog/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/waterfog",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/waterfog.json",
+                    "to": "src/resources/editor/defaults/waterfog.json"
+                }
+            ]
+        },
+        "lab/waterfog": {
+            "summary": "Water fog in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/waterFogLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/waterFogLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/waterfog"
+            ],
+            "auto": [
+                "lab",
+                "effect/waterfog"
+            ]
+        },
+        "effect/watersplash": {
+            "summary": "Water splash — impact burst",
+            "group": "Water",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/watersplash",
+                    "to": "src/vfx/effects/watersplash"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/watersplash": {
+            "summary": "Water splash as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersplash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersplash/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/watersplash",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersplash.json",
+                    "to": "src/resources/editor/defaults/watersplash.json"
+                }
+            ]
+        },
+        "lab/watersplash": {
+            "summary": "Water splash in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/waterSplashLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/waterSplashLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/watersplash"
+            ],
+            "auto": [
+                "lab",
+                "effect/watersplash"
+            ]
+        },
+        "effect/watersurface": {
+            "summary": "Water surface — animated shader",
+            "group": "Water",
+            "default": true,
+            "files": [
+                {
+                    "from": "src/vfx/effects/watersurface",
+                    "to": "src/vfx/effects/watersurface"
+                }
+            ],
+            "requires": [
+                "core"
+            ]
+        },
+        "adapter/watersurface": {
+            "summary": "Water surface as a placeable, tunable map effect in the kit editor (V)",
+            "group": "Editor adapters",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "effect/watersurface",
+                "tool:kit-editor"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersurface.json",
+                    "to": "src/resources/editor/defaults/watersurface.json"
+                }
+            ]
+        },
+        "lab/watersurface": {
+            "summary": "Water surface in the installed lab",
+            "group": "Lab entries",
+            "files": [
+                {
+                    "from": "src/lab/effects/waterSurfaceLabEffect.ts",
+                    "to": "tools/vfx-lab/src/lab/effects/waterSurfaceLabEffect.ts"
+                }
+            ],
+            "requires": [
+                "lab",
+                "effect/watersurface"
+            ],
+            "auto": [
+                "lab",
+                "effect/watersurface"
+            ]
+        }
+    },
+    "next": [
+        "Import an effect from its own folder (`src/vfx/effects/<id>`), not from `src/vfx/index.ts` — the package index is not installed, it names every effect.",
+        "Lab installed: add `\"lab\": \"vite --config tools/vfx-lab/vite.config.ts\"` to package.json scripts and run `npm run lab`.",
+        "Adapter installed: import its entry into `VFX_ENTRIES` in `dev/vfx/registry.ts` and call `<Name>C.init()` after `setKitHost` (vfx/ADAPTER.md)."
+    ]
+}

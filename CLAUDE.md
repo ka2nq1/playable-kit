@@ -32,6 +32,10 @@ Work inside `vfx-lab/` or `path-editor/` follows that folder's CLAUDE.md as well
   would too — fix the kit. Every new adapter is registered in the demo.
 - A change that requires playables to change something is **breaking**: say exactly what in
   `CHANGELOG.md`, and update `editor/INTEGRATION.md`.
+- Every tool folder (`vfx-lab/`, `editor/`, `path-editor/`, `cinematic/`) has a `toolhub.json`
+  (ToolHub manifest: what lands where, modules, docs, demo). Moving or adding files changes it.
+  After adding, renaming or removing a lab effect, its lab entry or its adapter, run
+  `node vfx-lab/toolhub/modules.mjs`. A version is packed once: bump `version` before `toolhub pack`.
 - Skills in `skills/` are linked into `~/.claude/skills` by `scripts/link.sh`; keep them short,
   procedural, and in step with INTEGRATION.md / ADAPTER.md.
 
