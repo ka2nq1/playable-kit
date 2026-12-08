@@ -8,7 +8,6 @@ Read by Claude Code when the tool is installed (ToolHub copies it to `.toolhub/d
 | --- | --- | --- |
 | `core` | `src/vfx/core/` | yes |
 | `effect/<id>` | `src/vfx/effects/<id>/` (code + its JSON config) | yes |
-| `adapter/<id>` | `src/controllers/VFX/<Name>C.ts`, `dev/vfx/entries/<id>.ts`, `dev/vfx/panels/*` | controller yes |
 | `lab` + `lab/<id>` | `tools/vfx-lab/` | no |
 
 `src/vfx/` imports only `three`. The package index (`src/vfx/index.ts`) is not installed: it names
@@ -22,10 +21,10 @@ config from `<id>-vfx.json` (or the preset the person exported from the lab).
 
 ## An effect as a map effect (kit editor, V)
 
-Needs `kit-editor`. Install `adapter/<id>`, then two lines in the playable: import the entry into
-`VFX_ENTRIES` in `dev/vfx/registry.ts`, and `<Name>C.init()` after `setKitHost`. Event effects
-(`event: true` — splash, impact, ripples) are fired by gameplay with `<Name>C.burstAt(position)`.
-Details: `ADAPTER.md` next to this file.
+Not part of this tool: the kit editor's own `adapter/<id>` (`toolhub add kit-editor=adapter/<id>`)
+brings the effect along with its controller and tile. VFX Lab and the kit editor never require each
+other; in a playable that has both, a shared file (`src/vfx/core`, `src/vfx/effects/<id>`) belongs
+to whichever was installed first.
 
 ## The lab inside the playable
 

@@ -5,7 +5,7 @@ description: Install the playable-kit editor (V mode — paths, markers, map VFX
 
 # Install the playable-kit editor
 
-The editor is the ToolHub tool `kit-editor` (brings `path-editor` along); its source is
+The editor is the ToolHub tool `kit-editor` (self-contained: the path editor is inside, map effects are its `adapter/<id>` parts); its source is
 `~/projects/playable-kit/editor/`. The procedure is its INTEGRATION.md — after install it is in
 `.toolhub/docs/kit-editor/INTEGRATION.md`; read it first, follow its steps in order.
 

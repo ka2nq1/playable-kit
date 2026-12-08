@@ -39,12 +39,15 @@ A new effect also gets its adapter in the kit — `KIT/vfx/adapters/<id>/` (copy
 generated controls usually suffice, add a `schema` for bad ranges). Register it in the demo
 (`KIT/demo/src/game/vfx.ts` and `KIT/demo/dev/vfx/registry.ts`) so it shows in the public demo's grid.
 
-Then in the kit: `node vfx-lab/toolhub/modules.mjs` (adds `effect/<id>`, `adapter/<id>`, `lab/<id>`
-to the manifest), a CHANGELOG line, bump `version` in `vfx-lab/toolhub.json`, and — after asking —
-`toolhub preview vfx-lab` if the lab's first screen changed, `toolhub publish vfx-lab`.
+Then in the kit: `node vfx-lab/toolhub/modules.mjs` (adds `effect/<id>`, `lab/<id>` to vfx-lab) and
+`node editor/toolhub/modules.mjs` (adds `adapter/<id>` to kit-editor, with the effect inside), a
+CHANGELOG line, bump `version` in both `vfx-lab/toolhub.json` and `editor/toolhub.json`, and — after
+asking — `toolhub preview vfx-lab` if the lab's first screen changed, `toolhub publish vfx-lab`,
+`toolhub publish editor`.
 
-Into the playable: `toolhub add vfx-lab=<id>,adapter/<id> --dry-run`, then for real (an existing
-playable with other lab effects: `toolhub update vfx-lab` first). Then per ADAPTER.md: one import in
+Into the playable: `toolhub add kit-editor=adapter/<id> --dry-run`, then for real (it brings the
+effect; add `vfx-lab=<id>` only if the playable also wants the effect in its own lab). An existing
+playable: `toolhub update kit-editor` first. Then per ADAPTER.md: one import in
 `dev/vfx/registry.ts`, `<Name>C.init()` in the game next to the other map effects. Editor not
 installed → stop and offer `/kit-install-editor` first.
 

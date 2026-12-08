@@ -2,8 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "path-editor",
     "name": "Path editor",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "summary": "In-game path editor and runtime path follower for three.js: linear, Catmull-Rom and Bezier paths, waypoints, camera rigs. Plugs into the app's own scene, camera and loop.",
+    "description": "Paths for three.js games: linear, Catmull-Rom and Bezier curves with waypoints, edited inside the running game and followed at runtime by objects or camera rigs.\n\nThe runtime half (`src/vendor/three-path-editor`) ships and is small; the editing half lives in `dev/` and never reaches the build. It plugs into the app's own scene, camera and loop.",
     "kind": "mixed",
     "tags": [
         "path",

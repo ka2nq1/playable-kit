@@ -30,7 +30,7 @@ Kit-owned files are never edited in the playable for project needs. A real bug f
 
 ### 1. Copy
 
-From ToolHub (tool `kit-editor`; `path-editor` comes along), in the playable's root:
+From ToolHub (tool `kit-editor` — self-contained: the path editor is inside), in the playable's root:
 
 ```
 toolhub add kit-editor --dry-run

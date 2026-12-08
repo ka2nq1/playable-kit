@@ -2,8 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "kit-editor",
     "name": "Kit editor (V)",
-    "version": "0.3.2",
-    "summary": "In-game editor for 3D playables: routes and markers, a grid of placeable map VFX with live previews, a Tune tab. Opens with V in its own window.",
+    "version": "0.4.1",
+    "summary": "In-game editor for 3D playables: routes and markers, a grid of placeable map VFX with live previews, a Tune tab. Opens with V in its own window. Self-contained: brings the path editor and, per map effect, the effect itself.",
+    "description": "The in-game editor for 3D playables, opened with V under `npm start` in its own window.\n\n- **Scene:** markers and routes (the path editor is built in), saved to `placements.json`.\n- **VFX:** a grid of map effects with live previews — place one on a marker and tune it in place. Each `adapter/<id>` part brings its effect with it.\n- **Tune:** the game's tunables, edited live.\n\nDev-only: nothing of the editor ships except the small runtime that reads placements.",
     "kind": "editor",
     "tags": [
         "editor",
@@ -16,16 +17,16 @@
         "three": ">=0.184",
         "playable_template": "3D"
     },
-    "requires": [
-        "path-editor"
-    ],
     "suggests": [
         "vfx-lab"
     ],
     "docs": {
         "readme": "INTEGRATION.md",
         "integration": "INTEGRATION.md",
-        "changelog": "../CHANGELOG.md"
+        "changelog": "../CHANGELOG.md",
+        "extra": [
+            "../vfx/ADAPTER.md"
+        ]
     },
     "demo": {
         "dir": "../demo",
@@ -38,11 +39,7 @@
     "files": [
         {
             "from": "files",
-            "to": "",
-            "exclude": [
-                "src/vendor/three-path-editor",
-                "dev/vendor/three-path-editor"
-            ]
+            "to": ""
         }
     ],
     "scaffold": [
@@ -53,6 +50,612 @@
     ],
     "next": [
         "Follow INTEGRATION.md from step 2: tsconfig and Vite root, vite.config.js plugin, the kit host (setKitHost), dev/editor.config.ts, toggle key.",
-        "Map effects come from vfx-lab adapters: toolhub add vfx-lab=adapter/<id>."
-    ]
+        "Map effects: toolhub add kit-editor=adapter/<id> (the effect comes with it), then the two lines from ADAPTER.md."
+    ],
+    "modules": {
+        "vfx-core": {
+            "summary": "Shared particle code the map effects import (the same src/vfx/core vfx-lab ships)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx-lab/src/vfx/core",
+                    "to": "src/vfx/core"
+                }
+            ]
+        },
+        "adapter/bullettrail": {
+            "summary": "Bullet trail — a placeable, tunable map effect (hot streak, sparks, air wake)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/bullettrail/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/bullettrail/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/bullettrail",
+                    "to": "src/vfx/effects/bullettrail"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/candle": {
+            "summary": "Candle — a placeable, tunable map effect (flame blown out by a bullet, smoke)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/candle/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/candle/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/candle",
+                    "to": "src/vfx/effects/candle"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/cupbreak": {
+            "summary": "Cup break — a placeable, tunable map effect (round through a coffee cup)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/cupbreak/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/cupbreak/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/cupbreak",
+                    "to": "src/vfx/effects/cupbreak"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/dustmotes": {
+            "summary": "Dust motes — a placeable, tunable map effect (dust hanging in the air, scope-aware)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/dustmotes/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/dustmotes/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/dustmotes",
+                    "to": "src/vfx/effects/dustmotes"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/fireflies": {
+            "summary": "Fireflies — a placeable, tunable map effect (ambient drifting lights)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/fireflies/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/fireflies/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/fireflies",
+                    "to": "src/vfx/effects/fireflies"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/fireflies.json",
+                    "to": "src/resources/editor/defaults/fireflies.json"
+                }
+            ]
+        },
+        "adapter/firepit": {
+            "summary": "Fire pit — a placeable, tunable map effect (sparks / embers / smoke)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/firepit/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/firepit/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/firepit",
+                    "to": "src/vfx/effects/firepit"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/firepit.json",
+                    "to": "src/resources/editor/defaults/firepit.json"
+                }
+            ]
+        },
+        "adapter/glassshatter": {
+            "summary": "Glass shatter — a placeable, tunable map effect (pane a round goes through)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glassshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glassshatter/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/glassshatter",
+                    "to": "src/vfx/effects/glassshatter"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/glowingcracks": {
+            "summary": "Glowing cracks — a placeable, tunable map effect (procedural fracture shader)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glowingcracks/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glowingcracks/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/glowingcracks",
+                    "to": "src/vfx/effects/glowingcracks"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/glowingcracks.json",
+                    "to": "src/resources/editor/defaults/glowingcracks.json"
+                }
+            ]
+        },
+        "adapter/heatdistortion": {
+            "summary": "Heat distortion — a placeable, tunable map effect (refracting hot air)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/heatdistortion/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/heatdistortion/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/heatdistortion",
+                    "to": "src/vfx/effects/heatdistortion"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/heatdistortion.json",
+                    "to": "src/resources/editor/defaults/heatdistortion.json"
+                }
+            ]
+        },
+        "adapter/icesurface": {
+            "summary": "Ice surface — a placeable, tunable map effect (transparency, refraction, frost)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/icesurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/icesurface/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/icesurface",
+                    "to": "src/vfx/effects/icesurface"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/icesurface.json",
+                    "to": "src/resources/editor/defaults/icesurface.json"
+                }
+            ]
+        },
+        "adapter/lavaimpact": {
+            "summary": "Lava impact — a placeable, tunable map effect (molten burst)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavaimpact/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavaimpact/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/lavaimpact",
+                    "to": "src/vfx/effects/lavaimpact"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavaimpact.json",
+                    "to": "src/resources/editor/defaults/lavaimpact.json"
+                }
+            ]
+        },
+        "adapter/lavasurface": {
+            "summary": "Lava surface — a placeable, tunable map effect (animated shader)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavasurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavasurface/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/lavasurface",
+                    "to": "src/vfx/effects/lavasurface"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavasurface.json",
+                    "to": "src/resources/editor/defaults/lavasurface.json"
+                }
+            ]
+        },
+        "adapter/lightshafts": {
+            "summary": "Light shafts — a placeable, tunable map effect (sun shafts out of an alley + ground pool)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lightshafts/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lightshafts/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/lightshafts",
+                    "to": "src/vfx/effects/lightshafts"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/maskshatter": {
+            "summary": "Mask shatter — a placeable, tunable map effect (head mask bursting into chunks)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/maskshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/maskshatter/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/maskshatter",
+                    "to": "src/vfx/effects/maskshatter"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/risingembers": {
+            "summary": "Rising embers — a placeable, tunable map effect (ambient heat column)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/risingembers/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/risingembers/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/risingembers",
+                    "to": "src/vfx/effects/risingembers"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/risingembers.json",
+                    "to": "src/resources/editor/defaults/risingembers.json"
+                }
+            ]
+        },
+        "adapter/screensmash": {
+            "summary": "Screen smash — a placeable, tunable map effect (ball through a big LED screen)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/screensmash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/screensmash/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/screensmash",
+                    "to": "src/vfx/effects/screensmash"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/sky": {
+            "summary": "Sky & atmosphere — a placeable, tunable map effect (procedural sky, weather, day/night)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/sky/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/sky/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/sky",
+                    "to": "src/vfx/effects/sky"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/sky.json",
+                    "to": "src/resources/editor/defaults/sky.json"
+                }
+            ]
+        },
+        "adapter/smokewisps": {
+            "summary": "Smoke wisps — a placeable, tunable map effect (rising strands)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/smokewisps/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/smokewisps/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/smokewisps",
+                    "to": "src/vfx/effects/smokewisps"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/smokewisps.json",
+                    "to": "src/resources/editor/defaults/smokewisps.json"
+                }
+            ]
+        },
+        "adapter/snowstorm": {
+            "summary": "Snowstorm — a placeable, tunable map effect (localized drifting blizzard)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/snowstorm/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/snowstorm/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/snowstorm",
+                    "to": "src/vfx/effects/snowstorm"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/snowstorm.json",
+                    "to": "src/resources/editor/defaults/snowstorm.json"
+                }
+            ]
+        },
+        "adapter/swampbubbles": {
+            "summary": "Swamp bubbles — a placeable, tunable map effect (surface gas)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/swampbubbles/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/swampbubbles/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/swampbubbles",
+                    "to": "src/vfx/effects/swampbubbles"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/swampbubbles.json",
+                    "to": "src/resources/editor/defaults/swampbubbles.json"
+                }
+            ]
+        },
+        "adapter/water": {
+            "summary": "Water ripples — a placeable, tunable map effect (expanding rings on the surface)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/water/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/water/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/water",
+                    "to": "src/vfx/effects/water"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ]
+        },
+        "adapter/waterfog": {
+            "summary": "Water fog — a placeable, tunable map effect (drifting surface mist)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/waterfog/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/waterfog/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/waterfog",
+                    "to": "src/vfx/effects/waterfog"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/waterfog.json",
+                    "to": "src/resources/editor/defaults/waterfog.json"
+                }
+            ]
+        },
+        "adapter/watersplash": {
+            "summary": "Water splash — a placeable, tunable map effect (impact burst)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersplash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersplash/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/watersplash",
+                    "to": "src/vfx/effects/watersplash"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersplash.json",
+                    "to": "src/resources/editor/defaults/watersplash.json"
+                }
+            ]
+        },
+        "adapter/watersurface": {
+            "summary": "Water surface — a placeable, tunable map effect (animated shader)",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersurface/dev",
+                    "to": "dev"
+                },
+                {
+                    "from": "../vfx-lab/src/vfx/effects/watersurface",
+                    "to": "src/vfx/effects/watersurface"
+                }
+            ],
+            "requires": [
+                "vfx-core"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersurface.json",
+                    "to": "src/resources/editor/defaults/watersurface.json"
+                }
+            ]
+        }
+    }
 }

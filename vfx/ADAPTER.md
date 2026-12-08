@@ -15,11 +15,12 @@ The demo (`demo/`) uses exactly these files, so an adapter that works there work
 
 ## Adding an effect to a playable
 
-From ToolHub, in the playable's root (`core` and `kit-editor` come along):
+From ToolHub, in the playable's root. The adapter is part of the kit editor and brings the effect
+(`src/vfx/effects/<id>`) and `src/vfx/core` with it — vfx-lab is not needed:
 
 ```
-toolhub add vfx-lab=adapter/<id> --dry-run
-toolhub add vfx-lab=adapter/<id>
+toolhub add kit-editor=adapter/<id> --dry-run
+toolhub add kit-editor=adapter/<id>
 ```
 
 Then two lines in the playable: `import x from "./entries/<id>"` into `VFX_ENTRIES` in

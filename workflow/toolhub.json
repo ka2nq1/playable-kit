@@ -1,0 +1,106 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
+    "id": "playable-workflow",
+    "name": "Playable workflow (Claude rules & skills)",
+    "version": "0.1.2",
+    "summary": "Shared Claude Code rules, agents and skills for building playables: code, size and old-WebKit rules, a no-waste working agreement, scout/coder agents, /push, /size-budget, /port-system and more. Tied to no tool.",
+    "description": "The way of working every playable shares, as files Claude Code picks up by itself: rules for code, size and old WebKit, a working agreement without wasted runs, the `scout` and `coder` agents, and skills for pushing, daily reports, the size budget, porting systems from sibling playables and keeping `CLAUDE.md` about the game only.\n\nNot tied to any tool — install it into any playable.",
+    "kind": "skill",
+    "tags": [
+        "claude",
+        "rules",
+        "skills",
+        "agents",
+        "workflow"
+    ],
+    "shortFamily": "skill",
+    "docs": {
+        "readme": "README.md",
+        "integration": "INTEGRATION.md",
+        "changelog": "CHANGELOG.md"
+    },
+    "modules": {
+        "rules": {
+            "summary": "Code, size & devices, working agreement — .claude/rules/, loaded by Claude Code every session",
+            "group": "Rules",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/rules",
+                    "to": ".claude/rules"
+                }
+            ]
+        },
+        "agents": {
+            "summary": "scout (cheap read-only lookups, Haiku) and coder (fully specified mechanical edits, Sonnet)",
+            "group": "Agents",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/agents",
+                    "to": ".claude/agents"
+                }
+            ]
+        },
+        "skill/push": {
+            "summary": "/push — commit everything and push, retrying on flaky auth",
+            "group": "Skills",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/skills/push",
+                    "to": ".claude/skills/push"
+                }
+            ]
+        },
+        "skill/daily-report": {
+            "summary": "/daily-report — today's work as a short Ukrainian list from commits and changes",
+            "group": "Skills",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/skills/daily-report",
+                    "to": ".claude/skills/daily-report"
+                }
+            ]
+        },
+        "skill/size-budget": {
+            "summary": "/size-budget — what makes the export heavy and how to get under 4.6 MB",
+            "group": "Skills",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/skills/size-budget",
+                    "to": ".claude/skills/size-budget"
+                }
+            ]
+        },
+        "skill/port-system": {
+            "summary": "/port-system — bring a working system over from a sibling playable instead of rewriting it",
+            "group": "Skills",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/skills/port-system",
+                    "to": ".claude/skills/port-system"
+                }
+            ]
+        },
+        "skill/playable-claude-md": {
+            "summary": "/playable-claude-md — trim CLAUDE.md to what is specific to the game; the rest comes from the rules",
+            "group": "Skills",
+            "default": true,
+            "files": [
+                {
+                    "from": "files/.claude/skills/playable-claude-md",
+                    "to": ".claude/skills/playable-claude-md"
+                }
+            ]
+        }
+    },
+    "next": [
+        "The rules in .claude/rules/ load by themselves. Run /playable-claude-md once: it removes from CLAUDE.md what the rules now cover and keeps only this game's specifics.",
+        "If the project's CLAUDE.md is stricter than a rule (e.g. no comments at all), keep that line — it wins."
+    ],
+    "preview": "preview"
+}
