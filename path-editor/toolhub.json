@@ -2,17 +2,39 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "path-editor",
     "name": "Path editor",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "summary": "In-game path editor and runtime path follower for three.js: linear, Catmull-Rom and Bezier paths, waypoints, camera rigs. Plugs into the app's own scene, camera and loop.",
     "kind": "mixed",
-    "tags": ["path", "spline", "waypoints", "camera", "editor"],
-    "compat": { "three": ">=0.160" },
+    "tags": [
+        "path",
+        "spline",
+        "waypoints",
+        "camera",
+        "editor"
+    ],
+    "compat": {
+        "three": ">=0.160"
+    },
     "push": "Generated copy: change path-editor/src in the kit, then npm run vendor. Never edit the vendored files.",
-    "docs": { "readme": "README.md", "integration": "README.md", "changelog": "CHANGELOG.md" },
-    "demo": { "dir": ".", "build": "npx vite build --config examples/demo/vite.config.ts --base ./", "out": "examples/demo/dist" },
+    "docs": {
+        "readme": "README.md",
+        "integration": "README.md",
+        "changelog": "CHANGELOG.md"
+    },
+    "demo": {
+        "dir": ".",
+        "build": "npx vite build --config examples/demo/vite.config.ts --base ./",
+        "out": "examples/demo/dist"
+    },
     "files": [
-        { "from": "../editor/files/src/vendor/three-path-editor", "to": "src/vendor/three-path-editor" },
-        { "from": "../editor/files/dev/vendor/three-path-editor", "to": "dev/vendor/three-path-editor" }
+        {
+            "from": "../editor/files/src/vendor/three-path-editor",
+            "to": "src/vendor/three-path-editor"
+        },
+        {
+            "from": "../editor/files/dev/vendor/three-path-editor",
+            "to": "dev/vendor/three-path-editor"
+        }
     ],
     "next": [
         "Runtime (src/vendor/three-path-editor) ships; the editing half (dev/vendor/three-path-editor) must only be imported from dev/.",

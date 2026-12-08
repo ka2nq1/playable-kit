@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "vfx-lab",
     "name": "VFX Lab",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "summary": "Hand-written three.js effects for playables, a lab to tune them live, and adapters that make them placeable map effects in the kit editor.",
     "kind": "runtime",
     "tags": [

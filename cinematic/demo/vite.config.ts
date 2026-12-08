@@ -48,7 +48,8 @@ function toReal(path: string): string | null {
     const own = asFile(join(DEMO, path));
     if (own) return own;
     for (const [prefix, dir] of LAYOUT) {
-        if (path.startsWith(prefix)) return asFile(dir + path.slice(prefix.length));
+        // `${path}/`: a folder import (`./kit/cinematic`) has no trailing slash but is under the prefix too.
+        if (`${path}/`.startsWith(prefix)) return asFile(dir + path.slice(prefix.length));
     }
     return null;
 }
