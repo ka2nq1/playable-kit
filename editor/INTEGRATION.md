@@ -1,7 +1,18 @@
 # Installing the editor into a playable
 
 See it first: the [live demo](https://ka2nq1.github.io/playable-kit/) is a playable built from these exact
-files (`demo/` in this repo) — press V.
+files (`demo/` in this repo) — press V for the path editor, B for the VFX lab.
+
+The in-game editor is shared by two ToolHub tools, each installable on its own:
+- **path-editor** (part `editor`, V by default) — routes, markers, the Tune tab, project sections;
+- **vfx-lab** (part `editor`, B by default; map effects are its `map/<id>` parts) — the VFX grid.
+
+Both ship the same core (`dev/kit/**`, `src/kit/**`, the plugin, the scaffolds below); whichever is
+installed first owns it, the other one shares it. Each adds only its boot file `dev/boot/<tool>.ts`
+and the playable's own key file `dev/hotkeys/<tool>.ts` (picked on the tool's ToolHub page before
+install, or `--set <tool>.hotkey=KeyX`; change it there any time). With both installed, one key
+switches to the other's sections and the same key closes the editor. The editor opens docked beside
+the game; ⧉ moves it to its own window (remembered per browser).
 
 For a 3D playable on `@hitplay/playable_template` (three.js). 2D playables are out of scope.
 `/kit-install-editor` follows this file step by step; when a step does not fit the project it stops
@@ -11,13 +22,14 @@ and offers the options listed under that step.
 
 | Path in the playable | Owner | Ships? | What |
 | --- | --- | --- | --- |
-| `dev/boot.ts`, `dev/kit/**` | kit (tracked) | no | the editor |
+| `dev/kit/**`, `dev/boot/<tool>.ts` | kit (tracked) | no | the editor and its per-tool entry |
+| `dev/hotkeys/<tool>.ts` | playable | no | the key that opens it |
 | `dev/vendor/three-path-editor/` | kit (tracked) | no | path editor, editing half |
 | `src/kit/**` | kit (tracked) | yes, tiny | markers, map-effect instances, anchor, routes |
 | `src/vendor/three-path-editor/` | kit (tracked) | only if `src/kit/routes.ts` is imported | path editor runtime |
 | `templateLibs/kitEditorPlugin.mjs` | kit (tracked) | no | dev-server injection + save endpoint |
 | `dev/editor.config.ts` | playable | no | this game's half of the editor |
-| `dev/vfx/registry.ts` | playable | no | the list of map effects (one tile each) |
+| `dev/vfx/registry.ts` | playable | no | the map effects (one tile each) — globs `dev/vfx/entries/*.ts` |
 | `dev/vfx/entries/`, `dev/vfx/panels/`, `src/controllers/VFX/` | kit adapters (tracked) | controllers yes | per effect — `vfx/ADAPTER.md` |
 | `src/resources/editor/placements.json` | playable | yes | every marker and route |
 | `src/resources/editor/defaults/` | playable | no | starting settings for new effect instances |
@@ -30,11 +42,12 @@ Kit-owned files are never edited in the playable for project needs. A real bug f
 
 ### 1. Copy
 
-From ToolHub (tool `kit-editor` — self-contained: the path editor is inside), in the playable's root:
+From ToolHub, in the playable's root — either tool or both, in any order:
 
 ```
-toolhub add kit-editor --dry-run
-toolhub add kit-editor
+toolhub add path-editor --dry-run         # V; add --set path-editor.hotkey=KeyP for another key
+toolhub add path-editor
+toolhub add vfx-lab=editor,map/firepit    # B; each map/<id> brings its effect
 ```
 
 Never overwrites. A file reported as *skipped* already exists with other content:

@@ -63,7 +63,8 @@ world.renderer.domElement.addEventListener("pointerdown", (event) => {
 loop.start(() => world.render());
 
 // ---- The editor ------------------------------------------------------------------------------
-// In a real playable the dev server injects `dev/boot.ts` (templateLibs/kitEditorPlugin.mjs) and a
-// build never contains it. The public demo has no dev server and is *about* the editor, so it loads
-// the same file itself.
-import("../dev/boot");
+// In a real playable the dev server injects `dev/boot/*.ts` (templateLibs/kitEditorPlugin.mjs) and a
+// build never contains them. The public demo has no dev server and is *about* the editors, so it loads
+// the same files itself: the path editor on V, the VFX lab on B.
+import("../dev/boot/path-editor");
+import("../dev/boot/vfx-lab");

@@ -1,0 +1,1 @@
+export const HOTKEY = "KeyC";

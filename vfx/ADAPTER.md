@@ -19,13 +19,13 @@ From ToolHub, in the playable's root. The adapter is part of the kit editor and 
 (`src/vfx/effects/<id>`) and `src/vfx/core` with it — vfx-lab is not needed:
 
 ```
-toolhub add kit-editor=adapter/<id> --dry-run
-toolhub add kit-editor=adapter/<id>
+toolhub add vfx-lab=map/<id> --dry-run
+toolhub add vfx-lab=map/<id>
 ```
 
-Then two lines in the playable: `import x from "./entries/<id>"` into `VFX_ENTRIES` in
-`dev/vfx/registry.ts`, and `<Name>C.init()` in the game after `setKitHost` (next to the other map
-effects). Event effects (`event: true` — splash, impact, ripples) are fired by gameplay with
+(`map/<id>` brings the in-game lab — part `editor`, B by default — and the effect along.) The entry is
+picked up by `dev/vfx/registry.ts` by itself (it globs `./entries/*.ts`); one line remains in the
+playable: `<Name>C.init()` in the game after `setKitHost` (next to the other map effects). Event effects (`event: true` — splash, impact, ripples) are fired by gameplay with
 `<Name>C.burstAt(worldPosition)`.
 
 ## The editor side, without writing a panel

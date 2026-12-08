@@ -24,8 +24,9 @@ const LAYOUT: Array<[string, string]> = [
     ["src/vendor/", join(KIT, "editor/files/src/vendor/")],
     ["dev/kit/", join(KIT, "editor/files/dev/kit/")],
     ["dev/vendor/", join(KIT, "editor/files/dev/vendor/")],
-    // A single file: no trailing slash, and the extension is found like any other import's.
-    ["dev/boot", join(KIT, "editor/files/dev/boot")],
+    // One boot per tool with an in-game editor (the path editor, the VFX lab).
+    ["dev/boot/path-editor", join(KIT, "editor/tools/path-editor/files/dev/boot/path-editor")],
+    ["dev/boot/vfx-lab", join(KIT, "editor/tools/vfx-lab/files/dev/boot/vfx-lab")],
     ["src/vfx/", join(KIT, "vfx-lab/src/vfx/")],
 ];
 /** Playable path prefixes that live in some `vfx/adapters/<id>/`. */

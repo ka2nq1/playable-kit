@@ -1,7 +1,8 @@
 /**
  * The editor's whole presence in the dev server, and nothing in a build (`apply: "serve"`).
  *
- * 1. Injects `dev/boot.ts` into the served page. `dev/` sits outside the Vite root (`src/`), so no
+ * 1. Injects every `dev/boot/*.ts` into the served page — one per tool with an in-game editor (the
+ *    path editor, the VFX lab; an older playable's single `dev/boot.ts` too). `dev/` sits outside the Vite root (`src/`), so no
  *    game module references the editor, not even a dead one behind a flag. The tag points at
  *    `/@fs/<abs>/dev/boot.ts`; `boot.ts` imports `../src/...` by relative path and Vite rewrites
  *    those to the same URLs the game uses, so the editor talks to the game's own singletons.
@@ -19,6 +20,7 @@
  * the project-root `vite.config.js`, so this plugin cannot reach an export even by mistake.
  */
 
+import { existsSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,7 +58,11 @@ function readBody(req) {
 export function kitEditorPlugin(options = {}) {
     const allow = (options.allow ?? DEFAULT_ALLOW).map((dir) => dir.replace(/\/+$/, ""));
     const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-    const bootEntry = resolve(projectRoot, "dev/boot.ts");
+    const bootDir = resolve(projectRoot, "dev/boot");
+    const bootEntries = () => [
+        ...(existsSync(bootDir) ? readdirSync(bootDir).filter((n) => n.endsWith(".ts")).sort().map((n) => resolve(bootDir, n)) : []),
+        ...[resolve(projectRoot, "dev/boot.ts")].filter((f) => existsSync(f)),
+    ];
     /** Absolute path → time of our own write. */
     const ownWrites = new Map();
 
@@ -72,7 +78,7 @@ export function kitEditorPlugin(options = {}) {
         apply: "serve",
 
         transformIndexHtml() {
-            return [{ tag: "script", attrs: { type: "module", src: `/@fs${bootEntry}` }, injectTo: "body" }];
+            return bootEntries().map((entry) => ({ tag: "script", attrs: { type: "module", src: `/@fs${entry}` }, injectTo: "body" }));
         },
 
         handleHotUpdate(ctx) {

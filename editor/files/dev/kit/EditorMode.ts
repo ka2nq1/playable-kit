@@ -1,7 +1,9 @@
 /**
  * The editor: place, drag and tune things in the running game, and save the result into the project.
  *
- * One window (or a column docked to the game), a menu bar of sections:
+ * Two tools open it, each on its own sections (`dev/boot/*.ts` → {@link EditorMode.toggle}):
+ * the path editor (V) on Scene, Tune and the project's sections; the VFX lab (B) on VFX.
+ * One column docked to the game by default (or its own window), a menu bar of sections:
  *  - **Scene** — three-path-editor: every marker and route, moved with the gizmo; its Save writes
  *    the placements file.
  *  - **VFX** — the grid of effects with live previews; a click opens one effect's editor.
@@ -47,8 +49,10 @@ const SHIFT_ZOOM_BOOST = 4;
 const viewDirection = new Vector3();
 const ONE_SHOT_KEY = "vfx";
 
+/** Which tool's sections are showing: the path editor's ("scene") or the VFX lab's ("vfx"). */
+export type EditorSectionMode = "scene" | "vfx";
+
 const SHORTCUTS: ReadonlyArray<[string, string]> = [
-    ["V", "open / close the editor"],
     ["Click", "select a point"],
     ["Drag", "orbit · right-drag pans · wheel zooms"],
     ["Shift+right-drag / wheel", "faster pan / zoom"],
@@ -74,6 +78,10 @@ export class EditorMode {
     private readonly selected = new Map<string, string>();
 
     private active = false;
+    /** undefined: every section (an older playable's single `dev/boot.ts`). */
+    private mode: EditorSectionMode | undefined;
+    private key = "V";
+    private readonly sectionModes = new Map<string, EditorSectionMode>();
     private camera: Camera | null = null;
     private lastTime = 0;
     private sinceRefresh = 0;
@@ -89,9 +97,25 @@ export class EditorMode {
         return this.active;
     }
 
-    toggle(): void {
-        if (this.active) this.disable();
+    /** The tool's key: opens the editor on that tool's sections, switches to them, or closes it. */
+    toggle(mode?: EditorSectionMode, key = "V"): void {
+        if (this.active && mode === this.mode) {
+            this.disable();
+            return;
+        }
+        this.mode = mode;
+        this.key = key;
+        if (this.active) this.applyMode();
         else this.enable();
+    }
+
+    private applyMode(): void {
+        const shell = this.shell;
+        if (!shell) return;
+        const ids = this.mode ? [...this.sectionModes].filter(([, m]) => m === this.mode).map(([id]) => id) : null;
+        shell.only(ids);
+        shell.setHint(`${this.key} closes the ${this.mode === "vfx" ? "VFX lab" : this.mode === "scene" ? "path editor" : "editor"} · Ctrl+Z undoes a point edit`);
+        if (this.mode === "scene") this.previewer.stop();
     }
 
     enable(): void {
@@ -101,6 +125,7 @@ export class EditorMode {
 
         this.editor?.enable();
         this.shell?.setVisible(true);
+        this.applyMode();
         this.vfxView?.render();
         if (this.orbit) {
             this.orbit.enabled = true;
@@ -179,9 +204,9 @@ export class EditorMode {
         const saveNote = config.saveDisabled ? "Demo: Save is here to show the flow — it writes files only in a real project under npm start." : undefined;
 
         // ---- Scene: the path editor's own panel --------------------------------------------------
-        const scene = shell.addSection("scene", "Scene");
+        const scene = this.section(shell, "scene", "Scene", "scene");
         scene.append(heading("Scene", "Every marker and route in the placements file. Select a point in the game view and drag it with the gizmo — what stands on it follows in the same frame."));
-        scene.appendChild(shortcuts());
+        scene.appendChild(shortcuts(this.key));
         if (saveNote) scene.appendChild(note(saveNote));
         const host = document.createElement("div");
         scene.appendChild(host);
@@ -205,7 +230,7 @@ export class EditorMode {
         }
 
         // ---- VFX ------------------------------------------------------------------------------
-        const vfx = shell.addSection("vfx", "VFX", () => this.vfxView?.render());
+        const vfx = this.section(shell, "vfx", "VFX", "vfx", () => this.vfxView?.render());
         this.vfxView = new VfxView(vfx, {
             entries: config.vfx,
             oneShots: config.oneShots,
@@ -232,7 +257,7 @@ export class EditorMode {
 
         // ---- Tune -----------------------------------------------------------------------------
         if (config.tunables?.length) {
-            const tune = shell.addSection("tune", "Tune");
+            const tune = this.section(shell, "tune", "Tune", "scene");
             tune.append(heading("Tune", "Gameplay numbers the game reads live. Drag and watch; Save writes the JSON back."));
             tune.appendChild(this.panel("Tune", (panel) => buildTuneTab(panel, config.tunables!, saveNote)).dom);
         }
@@ -240,7 +265,7 @@ export class EditorMode {
         // ---- Project sections -----------------------------------------------------------------
         const ctx = this.context();
         for (const tab of config.tabs ?? []) {
-            const section = shell.addSection(`tab-${tab.label}`, tab.label);
+            const section = this.section(shell, `tab-${tab.label}`, tab.label, "scene");
             section.append(heading(tab.label, ""));
             section.appendChild(this.panel(tab.label, (panel) => tab.build(panel, ctx)).dom);
         }
@@ -257,6 +282,11 @@ export class EditorMode {
         shell.setVisible(false);
         shell.restore();
         this.popout.attach(shell.root);
+    }
+
+    private section(shell: Shell, id: string, label: string, mode: EditorSectionMode, onShow?: () => void): HTMLElement {
+        this.sectionModes.set(id, mode);
+        return shell.addSection(id, label, onShow);
     }
 
     private panel(label: string, build: (panel: ControlPanel) => void): ControlPanel {
@@ -463,10 +493,10 @@ function heading(title: string, lead: string): DocumentFragment {
     return fragment;
 }
 
-function shortcuts(): HTMLElement {
+function shortcuts(toggleKey: string): HTMLElement {
     const list = document.createElement("div");
     list.className = "kit-keys";
-    for (const [key, what] of SHORTCUTS) {
+    for (const [key, what] of [[toggleKey, "open / close the path editor"] as [string, string], ...SHORTCUTS]) {
         const row = document.createElement("div");
         const kbd = document.createElement("kbd");
         kbd.textContent = key;

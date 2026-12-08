@@ -4,7 +4,7 @@
 
 Усе для створення 3D-плеєблів на `@hitplay/playable_template` в одному репозиторії: едітор, лаба
 ефектів, path-editor, сінематики, скіли й правила Claude Code. У плеєбли інструменти кіту потрапляють через
-**[ToolHub](https://toolhub-69n.pages.dev)** (`toolhub add vfx-lab=firepit`, `toolhub add kit-editor`…): файли копіюються,
+**[ToolHub](https://toolhub-69n.pages.dev)** (`toolhub add vfx-lab=firepit`, `toolhub add path-editor`…): файли копіюються,
 а `.toolhub.json` пам'ятає, звідки кожен файл і яким він був у момент копіювання. Тому правки ходять в обидва боки
 (`toolhub update` / `toolhub push`). Кожна папка інструмента має `toolhub.json`; нова версія → `toolhub publish <папка>`.
 

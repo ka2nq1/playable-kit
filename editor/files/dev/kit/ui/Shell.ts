@@ -116,6 +116,23 @@ export class Shell {
         return body;
     }
 
+    /**
+     * Shows only these sections in the menu (one tool's: the path editor's or the VFX lab's) and
+     * opens the one last used among them. `null` shows every section.
+     */
+    only(ids: readonly string[] | null): void {
+        for (const s of this.sections) s.button.hidden = !!ids && !ids.includes(s.id);
+        const visible = this.sections.filter((s) => !s.button.hidden);
+        this.nav.hidden = visible.length < 2;
+        const last = readStorage(SECTION_KEY);
+        this.show(visible.find((s) => s.id === last)?.id ?? visible[0]?.id ?? "");
+    }
+
+    /** The text the status line falls back to. */
+    setHint(text: string): void {
+        if (!this.status.dataset.kind) this.status.textContent = text;
+    }
+
     /** A small count next to a menu entry, e.g. how many effects are placed. */
     setBadge(id: string, text: string): void {
         const section = this.sections.find((s) => s.id === id);

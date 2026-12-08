@@ -1,8 +1,13 @@
 /**
- * The map effects this playable's editor can place and tune. One entry per effect; /vfx-new adds
- * them. See playable-kit/vfx/ADAPTER.md for the shape of an entry and its controller.
+ * The map effects this playable's editor can place and tune — one tile each in the VFX grid.
+ * Every file in `./entries/` is picked up by itself: ToolHub installs one per map effect
+ * (`vfx-lab` part `map/<id>`), /vfx-new writes new ones. See playable-kit/vfx/ADAPTER.md.
  */
 
 import type { VfxDevEntry } from "../kit/registry";
 
-export const VFX_ENTRIES: VfxDevEntry[] = [];
+const modules = import.meta.glob<{ default: VfxDevEntry }>("./entries/*.ts", { eager: true });
+
+export const VFX_ENTRIES: VfxDevEntry[] = Object.keys(modules)
+    .sort()
+    .map((path) => modules[path].default);

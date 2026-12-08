@@ -2,9 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "vfx-lab",
     "name": "VFX Lab",
-    "version": "0.4.1",
-    "summary": "Hand-written three.js effects for playables and a lab to tune them live. Placing them as map effects in the kit editor is kit-editor's part (adapter/<id>).",
-    "description": "Hand-written three.js effects for playables — fire, water, sky, impacts, weapons, ambience — each importing only `three`, plus a lab to tune them live.\n\nTake only the effects you need: each lands in `src/vfx/effects/<id>` with its JSON config and the shared `src/vfx/core`. Add the `lab` part to tune the game's own copies on :5188; whatever is saved there is what the game plays. To place effects on the map in the kit editor, use kit-editor's `adapter/<id>` parts instead.",
+    "version": "0.5.0",
+    "summary": "Hand-written three.js effects for playables and a lab to tune them live — in the running game on B (docked, or in its own window), or on a standalone page.",
+    "description": "Hand-written three.js effects for playables — fire, water, sky, impacts, weapons, ambience — each importing only `three`.\n\nTake only the effects you need: each lands in `src/vfx/effects/<id>` with its JSON config and the shared `src/vfx/core`. The `editor` part is the lab inside the running game (B, or the key you pick here): a grid of effects with live previews — place one on a marker and tune it in place; it opens docked beside the game, ⧉ moves it to its own window. Every installed effect becomes a map effect there by itself. The standalone lab page (`lab`) is optional.",
     "kind": "runtime",
     "tags": [
         "vfx",
@@ -18,7 +18,11 @@
     "docs": {
         "readme": "README.md",
         "integration": "INTEGRATION.md",
-        "changelog": "../CHANGELOG.md"
+        "changelog": "../CHANGELOG.md",
+        "extra": [
+            "../vfx/ADAPTER.md",
+            "../editor/INTEGRATION.md"
+        ]
     },
     "demo": {
         "dir": ".",
@@ -26,9 +30,6 @@
         "out": "dist"
     },
     "shortFamily": "effect",
-    "suggests": [
-        "kit-editor"
-    ],
     "modules": {
         "core": {
             "summary": "Shared particle machinery every effect imports (pooling, renderers, textures, curves)",
@@ -40,10 +41,34 @@
                 }
             ]
         },
-        "lab": {
-            "summary": "The lab itself, inside the playable: tools/vfx-lab, tunes the game's own src/vfx effects",
+        "editor": {
+            "summary": "The VFX lab in the running game: a grid of effects with live previews, placed on markers and tuned in place; docked by default, ⧉ opens it in its own window",
             "group": "Base",
             "default": true,
+            "files": [
+                {
+                    "from": "../editor/files",
+                    "to": ""
+                },
+                {
+                    "from": "../editor/tools/vfx-lab/files",
+                    "to": ""
+                }
+            ],
+            "scaffold": [
+                {
+                    "from": "../editor/templates",
+                    "to": ""
+                },
+                {
+                    "from": "../editor/tools/vfx-lab/scaffold",
+                    "to": ""
+                }
+            ]
+        },
+        "lab": {
+            "summary": "The standalone lab page: tools/vfx-lab (npm run lab), tunes the game's own src/vfx effects one at a time",
+            "group": "Base",
             "files": [
                 {
                     "from": "index.html",
@@ -87,6 +112,28 @@
                 "core"
             ]
         },
+        "map/bullettrail": {
+            "summary": "Bullet trail on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/bullettrail/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/bullettrail/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/bullettrail"
+            ],
+            "auto": [
+                "editor",
+                "effect/bullettrail"
+            ]
+        },
         "lab/bullettrail": {
             "summary": "Bullet trail in the installed lab",
             "group": "Lab entries",
@@ -117,6 +164,28 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/candle": {
+            "summary": "Candle on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/candle/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/candle/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/candle"
+            ],
+            "auto": [
+                "editor",
+                "effect/candle"
             ]
         },
         "lab/candle": {
@@ -151,6 +220,28 @@
                 "core"
             ]
         },
+        "map/cupbreak": {
+            "summary": "Cup break on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/cupbreak/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/cupbreak/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/cupbreak"
+            ],
+            "auto": [
+                "editor",
+                "effect/cupbreak"
+            ]
+        },
         "lab/cupbreak": {
             "summary": "Cup break in the installed lab",
             "group": "Lab entries",
@@ -181,6 +272,28 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/dustmotes": {
+            "summary": "Dust motes on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/dustmotes/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/dustmotes/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/dustmotes"
+            ],
+            "auto": [
+                "editor",
+                "effect/dustmotes"
             ]
         },
         "lab/dustmotes": {
@@ -215,6 +328,34 @@
                 "core"
             ]
         },
+        "map/fireflies": {
+            "summary": "Fireflies on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/fireflies/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/fireflies/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/fireflies"
+            ],
+            "auto": [
+                "editor",
+                "effect/fireflies"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/fireflies.json",
+                    "to": "src/resources/editor/defaults/fireflies.json"
+                }
+            ]
+        },
         "lab/fireflies": {
             "summary": "Fireflies in the installed lab",
             "group": "Lab entries",
@@ -245,6 +386,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/firepit": {
+            "summary": "Fire pit on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/firepit/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/firepit/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/firepit"
+            ],
+            "auto": [
+                "editor",
+                "effect/firepit"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/firepit.json",
+                    "to": "src/resources/editor/defaults/firepit.json"
+                }
             ]
         },
         "lab/firepit": {
@@ -279,6 +448,28 @@
                 "core"
             ]
         },
+        "map/glassshatter": {
+            "summary": "Glass shatter on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glassshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glassshatter/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/glassshatter"
+            ],
+            "auto": [
+                "editor",
+                "effect/glassshatter"
+            ]
+        },
         "lab/glassshatter": {
             "summary": "Glass shatter in the installed lab",
             "group": "Lab entries",
@@ -309,6 +500,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/glowingcracks": {
+            "summary": "Glowing cracks on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/glowingcracks/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/glowingcracks/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/glowingcracks"
+            ],
+            "auto": [
+                "editor",
+                "effect/glowingcracks"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/glowingcracks.json",
+                    "to": "src/resources/editor/defaults/glowingcracks.json"
+                }
             ]
         },
         "lab/glowingcracks": {
@@ -343,6 +562,34 @@
                 "core"
             ]
         },
+        "map/heatdistortion": {
+            "summary": "Heat distortion on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/heatdistortion/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/heatdistortion/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/heatdistortion"
+            ],
+            "auto": [
+                "editor",
+                "effect/heatdistortion"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/heatdistortion.json",
+                    "to": "src/resources/editor/defaults/heatdistortion.json"
+                }
+            ]
+        },
         "lab/heatdistortion": {
             "summary": "Heat distortion in the installed lab",
             "group": "Lab entries",
@@ -373,6 +620,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/icesurface": {
+            "summary": "Ice surface on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/icesurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/icesurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/icesurface"
+            ],
+            "auto": [
+                "editor",
+                "effect/icesurface"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/icesurface.json",
+                    "to": "src/resources/editor/defaults/icesurface.json"
+                }
             ]
         },
         "lab/icesurface": {
@@ -411,6 +686,34 @@
                 "core"
             ]
         },
+        "map/lavaimpact": {
+            "summary": "Lava impact on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavaimpact/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavaimpact/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/lavaimpact"
+            ],
+            "auto": [
+                "editor",
+                "effect/lavaimpact"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavaimpact.json",
+                    "to": "src/resources/editor/defaults/lavaimpact.json"
+                }
+            ]
+        },
         "lab/lavaimpact": {
             "summary": "Lava impact in the installed lab",
             "group": "Lab entries",
@@ -442,6 +745,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/lavasurface": {
+            "summary": "Lava surface on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lavasurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lavasurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/lavasurface"
+            ],
+            "auto": [
+                "editor",
+                "effect/lavasurface"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/lavasurface.json",
+                    "to": "src/resources/editor/defaults/lavasurface.json"
+                }
             ]
         },
         "lab/lavasurface": {
@@ -476,6 +807,28 @@
                 "core"
             ]
         },
+        "map/lightshafts": {
+            "summary": "Light shafts on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/lightshafts/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/lightshafts/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/lightshafts"
+            ],
+            "auto": [
+                "editor",
+                "effect/lightshafts"
+            ]
+        },
         "lab/lightshafts": {
             "summary": "Light shafts in the installed lab",
             "group": "Lab entries",
@@ -506,6 +859,28 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/maskshatter": {
+            "summary": "Mask shatter on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/maskshatter/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/maskshatter/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/maskshatter"
+            ],
+            "auto": [
+                "editor",
+                "effect/maskshatter"
             ]
         },
         "lab/maskshatter": {
@@ -540,6 +915,34 @@
                 "core"
             ]
         },
+        "map/risingembers": {
+            "summary": "Rising embers on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/risingembers/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/risingembers/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/risingembers"
+            ],
+            "auto": [
+                "editor",
+                "effect/risingembers"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/risingembers.json",
+                    "to": "src/resources/editor/defaults/risingembers.json"
+                }
+            ]
+        },
         "lab/risingembers": {
             "summary": "Rising embers in the installed lab",
             "group": "Lab entries",
@@ -572,6 +975,28 @@
                 "core"
             ]
         },
+        "map/screensmash": {
+            "summary": "Screen smash on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/screensmash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/screensmash/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/screensmash"
+            ],
+            "auto": [
+                "editor",
+                "effect/screensmash"
+            ]
+        },
         "lab/screensmash": {
             "summary": "Screen smash in the installed lab",
             "group": "Lab entries",
@@ -602,6 +1027,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/sky": {
+            "summary": "Sky & atmosphere on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/sky/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/sky/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/sky"
+            ],
+            "auto": [
+                "editor",
+                "effect/sky"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/sky.json",
+                    "to": "src/resources/editor/defaults/sky.json"
+                }
             ]
         },
         "lab/sky": {
@@ -644,6 +1097,34 @@
                 "core"
             ]
         },
+        "map/smokewisps": {
+            "summary": "Smoke wisps on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/smokewisps/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/smokewisps/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/smokewisps"
+            ],
+            "auto": [
+                "editor",
+                "effect/smokewisps"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/smokewisps.json",
+                    "to": "src/resources/editor/defaults/smokewisps.json"
+                }
+            ]
+        },
         "lab/smokewisps": {
             "summary": "Smoke wisps in the installed lab",
             "group": "Lab entries",
@@ -674,6 +1155,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/snowstorm": {
+            "summary": "Snowstorm on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/snowstorm/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/snowstorm/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/snowstorm"
+            ],
+            "auto": [
+                "editor",
+                "effect/snowstorm"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/snowstorm.json",
+                    "to": "src/resources/editor/defaults/snowstorm.json"
+                }
             ]
         },
         "lab/snowstorm": {
@@ -712,6 +1221,34 @@
                 "core"
             ]
         },
+        "map/swampbubbles": {
+            "summary": "Swamp bubbles on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/swampbubbles/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/swampbubbles/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/swampbubbles"
+            ],
+            "auto": [
+                "editor",
+                "effect/swampbubbles"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/swampbubbles.json",
+                    "to": "src/resources/editor/defaults/swampbubbles.json"
+                }
+            ]
+        },
         "lab/swampbubbles": {
             "summary": "Swamp bubbles in the installed lab",
             "group": "Lab entries",
@@ -742,6 +1279,28 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/water": {
+            "summary": "Water ripples on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/water/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/water/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/water"
+            ],
+            "auto": [
+                "editor",
+                "effect/water"
             ]
         },
         "lab/water": {
@@ -776,6 +1335,34 @@
                 "core"
             ]
         },
+        "map/waterfog": {
+            "summary": "Water fog on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/waterfog/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/waterfog/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/waterfog"
+            ],
+            "auto": [
+                "editor",
+                "effect/waterfog"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/waterfog.json",
+                    "to": "src/resources/editor/defaults/waterfog.json"
+                }
+            ]
+        },
         "lab/waterfog": {
             "summary": "Water fog in the installed lab",
             "group": "Lab entries",
@@ -806,6 +1393,34 @@
             ],
             "requires": [
                 "core"
+            ]
+        },
+        "map/watersplash": {
+            "summary": "Water splash on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersplash/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersplash/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/watersplash"
+            ],
+            "auto": [
+                "editor",
+                "effect/watersplash"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersplash.json",
+                    "to": "src/resources/editor/defaults/watersplash.json"
+                }
             ]
         },
         "lab/watersplash": {
@@ -840,6 +1455,34 @@
                 "core"
             ]
         },
+        "map/watersurface": {
+            "summary": "Water surface on the map: placed on a marker and tuned in the in-game lab",
+            "group": "Map effects",
+            "files": [
+                {
+                    "from": "../vfx/adapters/watersurface/src",
+                    "to": "src"
+                },
+                {
+                    "from": "../vfx/adapters/watersurface/dev",
+                    "to": "dev"
+                }
+            ],
+            "requires": [
+                "editor",
+                "effect/watersurface"
+            ],
+            "auto": [
+                "editor",
+                "effect/watersurface"
+            ],
+            "scaffold": [
+                {
+                    "from": "../vfx/defaults/watersurface.json",
+                    "to": "src/resources/editor/defaults/watersurface.json"
+                }
+            ]
+        },
         "lab/watersurface": {
             "summary": "Water surface in the installed lab",
             "group": "Lab entries",
@@ -861,6 +1504,14 @@
     },
     "next": [
         "Import an effect from its own folder (`src/vfx/effects/<id>`), not from `src/vfx/index.ts` — the package index is not installed, it names every effect.",
-        "Lab installed: add `\"lab\": \"vite --config tools/vfx-lab/vite.config.ts\"` to package.json scripts and run `npm run lab`."
-    ]
+        "In-game lab (editor): steps 2–5 of .toolhub/docs/vfx-lab/INTEGRATION.md (the editor part) — vite plugin, setKitHost, dev/editor.config.ts. Each map effect: `<Name>C.init()` in the game after setKitHost (ADAPTER.md).",
+        "The key is in dev/hotkeys/vfx-lab.ts (the playable's own file)."
+    ],
+    "settings": {
+        "hotkey": {
+            "type": "key",
+            "label": "Opens the VFX lab in the running game",
+            "default": "KeyB"
+        }
+    }
 }

@@ -21,12 +21,12 @@ const WINDOW_NAME = "playable-kit-editor";
 const WINDOW_FEATURES = "popup,width=1180,height=900";
 const PREF_KEY = "playable-kit:editor-popout";
 
-/** The window is the default home of the panel; docking is what has to be asked for. */
+/** Docked beside the game by default; the window is what has to be asked for (⧉ Window), then remembered. */
 function readPref(): boolean {
     try {
-        return localStorage.getItem(PREF_KEY) !== "0";
+        return localStorage.getItem(PREF_KEY) === "1";
     } catch {
-        return true;
+        return false;
     }
 }
 

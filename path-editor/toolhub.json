@@ -2,9 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "path-editor",
     "name": "Path editor",
-    "version": "0.5.3",
-    "summary": "In-game path editor and runtime path follower for three.js: linear, Catmull-Rom and Bezier paths, waypoints, camera rigs. Plugs into the app's own scene, camera and loop.",
-    "description": "Paths for three.js games: linear, Catmull-Rom and Bezier curves with waypoints, edited inside the running game and followed at runtime by objects or camera rigs.\n\nThe runtime half (`src/vendor/three-path-editor`) ships and is small; the editing half lives in `dev/` and never reaches the build. It plugs into the app's own scene, camera and loop.",
+    "version": "0.6.0",
+    "summary": "Paths for three.js games and their in-game editor: routes, markers and waypoints edited in the running game on V (docked, or in its own window), followed at runtime by objects and camera rigs.",
+    "description": "Paths for three.js games: linear, Catmull-Rom and Bezier curves with waypoints, followed at runtime by objects or camera rigs.\n\nThe `editor` part opens in the running game on V (or the key you pick here): every route and marker of the playable, dragged with a gizmo, saved into `placements.json`, plus a Tune tab for gameplay numbers. It opens docked beside the game; ⧉ moves it to its own window. The runtime (`src/vendor/three-path-editor`) ships and is small; everything else is dev-only.",
     "kind": "mixed",
     "tags": [
         "path",
@@ -16,10 +16,9 @@
     "compat": {
         "three": ">=0.160"
     },
-    "push": "Generated copy: change path-editor/src in the kit, then npm run vendor. Never edit the vendored files.",
     "docs": {
         "readme": "README.md",
-        "integration": "README.md",
+        "integration": "../editor/INTEGRATION.md",
         "changelog": "CHANGELOG.md"
     },
     "demo": {
@@ -38,7 +37,45 @@
         }
     ],
     "next": [
-        "Runtime (src/vendor/three-path-editor) ships; the editing half (dev/vendor/three-path-editor) must only be imported from dev/.",
-        "Used by kit-editor through src/kit/routes.ts; standalone: see README → Quick start."
-    ]
+        "In-game editor: steps 2–5 of .toolhub/docs/path-editor/INTEGRATION.md — vite plugin, setKitHost, dev/editor.config.ts. The key is in dev/hotkeys/path-editor.ts (the playable's own file).",
+        "Runtime only (no editor part): README → Quick start; src/vendor/three-path-editor ships, dev/vendor/three-path-editor only from dev/."
+    ],
+    "settings": {
+        "hotkey": {
+            "type": "key",
+            "label": "Opens the path editor in the running game",
+            "default": "KeyV"
+        }
+    },
+    "modules": {
+        "editor": {
+            "summary": "The path editor in the running game: routes and markers with a gizmo, Tune tab, project sections; docked by default, ⧉ opens it in its own window",
+            "group": "Editor",
+            "default": true,
+            "files": [
+                {
+                    "from": "../editor/files",
+                    "to": "",
+                    "exclude": [
+                        "src/vendor/three-path-editor",
+                        "dev/vendor/three-path-editor"
+                    ]
+                },
+                {
+                    "from": "../editor/tools/path-editor/files",
+                    "to": ""
+                }
+            ],
+            "scaffold": [
+                {
+                    "from": "../editor/templates",
+                    "to": ""
+                },
+                {
+                    "from": "../editor/tools/path-editor/scaffold",
+                    "to": ""
+                }
+            ]
+        }
+    }
 }

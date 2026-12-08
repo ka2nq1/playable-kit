@@ -39,23 +39,21 @@ A new effect also gets its adapter in the kit — `KIT/vfx/adapters/<id>/` (copy
 generated controls usually suffice, add a `schema` for bad ranges). Register it in the demo
 (`KIT/demo/src/game/vfx.ts` and `KIT/demo/dev/vfx/registry.ts`) so it shows in the public demo's grid.
 
-Then in the kit: `node vfx-lab/toolhub/modules.mjs` (adds `effect/<id>`, `lab/<id>` to vfx-lab) and
-`node editor/toolhub/modules.mjs` (adds `adapter/<id>` to kit-editor, with the effect inside), a
-CHANGELOG line, bump `version` in both `vfx-lab/toolhub.json` and `editor/toolhub.json`, and — after
-asking — `toolhub preview vfx-lab` if the lab's first screen changed, `toolhub publish vfx-lab`,
-`toolhub publish editor`.
+Then in the kit: `node vfx-lab/toolhub/modules.mjs` (adds `effect/<id>`, `map/<id>`, `lab/<id>` to
+vfx-lab), a CHANGELOG line, bump `version` in `vfx-lab/toolhub.json`, and — after asking —
+`toolhub preview vfx-lab` if the lab's first screen changed, `toolhub publish vfx-lab`.
 
-Into the playable: `toolhub add kit-editor=adapter/<id> --dry-run`, then for real (it brings the
-effect; add `vfx-lab=<id>` only if the playable also wants the effect in its own lab). An existing
-playable: `toolhub update kit-editor` first. Then per ADAPTER.md: one import in
-`dev/vfx/registry.ts`, `<Name>C.init()` in the game next to the other map effects. Editor not
-installed → stop and offer `/kit-install-editor` first.
+Into the playable: `toolhub add vfx-lab=map/<id> --dry-run`, then for real (it brings the effect and
+the in-game lab, B by default). An existing playable: `toolhub update vfx-lab` first. The entry is
+picked up by `dev/vfx/registry.ts` itself (a glob over `./entries/`; an old registry with an explicit
+list needs one import); then `<Name>C.init()` in the game next to the other map effects. The in-game
+lab not yet wired (no `dev/editor.config.ts`) → stop and offer `/kit-install-editor` first.
 
 Never place the effect by writing coordinates into `placements.json` — the user places it with
-V → VFX → its tile → "+ Place". Event effects: wire a gameplay trigger only if the user named one.
+B → its tile → "+ Place". Event effects: wire a gameplay trigger only if the user named one.
 
 ## 4. Report
 
 Files in the kit, the published vfx-lab version, files in the playable, how to see it (lab:
-`npm run lab` in KIT; ToolHub: the vfx-lab page; playable: V → VFX → its tile), what is unverified;
+`npm run lab` in KIT; ToolHub: the vfx-lab page; playable: B → its tile), what is unverified;
 the size cost is unknown until an export. Offer in one line to commit and push the kit.

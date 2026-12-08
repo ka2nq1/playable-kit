@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Breaking — kit-editor is gone.** Its editor is now part `editor` of two independent tools:
+  `path-editor` (V: routes, markers, Tune, project sections) and `vfx-lab` (B: the VFX grid; map
+  effects are `map/<id>`, which replace `kit-editor=adapter/<id>`). The key is the playable's own
+  `dev/hotkeys/<tool>.ts`, picked on the ToolHub page before install (`--set <tool>.hotkey=…`).
+  `dev/boot.ts` → `dev/boot/<tool>.ts`. The editor opens docked by default; ⧉ still pops it out.
+  `dev/vfx/registry.ts` (template) globs `./entries/*.ts`. Existing playables: `toolhub add
+  path-editor vfx-lab=editor`, then delete `dev/boot.ts`.
+- Cinematic → "Cinematic editor"; its key is `dev/hotkeys/cinematic.ts` (C by default, ToolHub setting).
 - ToolHub: every kit tool has a short `description` and Ukrainian texts in `i18n/uk.json` (effect and
   part names come from `vfx-lab/toolhub/effects.uk.json` through the modules generators).
 - New tool `playable-workflow` (`workflow/`): shared Claude Code rules, agents and skills for playables.

@@ -1,10 +1,10 @@
 {
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "cinematic",
-    "name": "Cinematic (C)",
-    "version": "0.1.3",
+    "name": "Cinematic editor",
+    "version": "0.2.0",
     "summary": "Slow-motion projectile shot cinematics: keys drive slow motion, camera and look point; the game's objects and events play along. One JSON drives the game and the editor (C).",
-    "description": "Slow-motion projectile shot cinematics. A cinematic is a list of keys — slow motion, camera and look point in the projectile's frame, FOV — with the game's objects and events playing along.\n\nOne JSON drives both the game and the editor (C under `npm start`), so what you tune is what ships. The projectile trail pairs with vfx-lab's `bullettrail` effect.",
+    "description": "Slow-motion projectile shot cinematics. A cinematic is a list of keys — slow motion, camera and look point in the projectile's frame, FOV — with the game's objects and events playing along.\n\nOne JSON drives both the game and the editor (C by default — pick the key here — under `npm start`), so what you tune is what ships. The projectile trail pairs with vfx-lab's `bullettrail` effect.",
     "kind": "mixed",
     "tags": [
         "cinematic",
@@ -41,5 +41,18 @@
     "next": [
         "README → Installing into a playable, from step 1: vite plugin, the CinematicHost, CinematicPlayer in the game, dev/cinematic.config.ts.",
         "The projectile trail fits the vfx-lab bullettrail effect as it is: toolhub add vfx-lab=bullettrail."
+    ],
+    "settings": {
+        "hotkey": {
+            "type": "key",
+            "label": "Opens the cinematic editor in the running game",
+            "default": "KeyC"
+        }
+    },
+    "scaffold": [
+        {
+            "from": "scaffold",
+            "to": ""
+        }
     ]
 }

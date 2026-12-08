@@ -1,10 +1,13 @@
 /**
- * Entry point of the cinematic editor (C), injected by `templateLibs/cinematicEditorPlugin.mjs` in
+ * Entry point of the cinematic editor, injected by `templateLibs/cinematicEditorPlugin.mjs` in
  * dev only. Nothing under `src/` imports it, so a build cannot ship it.
  */
 
-/** Toggles the editor. Change it here if the game already uses the key. */
-const TOGGLE_CODE = "KeyC";
+import { HOTKEY } from "../hotkeys/cinematic";
+
+/** The key (KeyboardEvent.code) is the playable's own, in dev/hotkeys/cinematic.ts. */
+const TOGGLE_CODE = HOTKEY;
+const KEY_LABEL = TOGGLE_CODE.replace(/^(Key|Digit)/, "");
 
 let loading = false;
 
@@ -22,4 +25,4 @@ document.addEventListener("keydown", (event) => {
         });
 });
 
-console.info("[cinematic-editor] available — press C");
+console.info(`[cinematic-editor] available — press ${KEY_LABEL}`);
