@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- In-game VFX lab (B): **team presets** from ToolHub on every placed effect — a list to apply one
+  (look only, not placement; Save point keeps it) and "Save as team preset". Goes through the dev
+  server (`/__kit/presets` in `kitEditorPlugin.mjs`) and the `toolhub` CLI's login; off in the demo.
+- vfx-lab: the online lab gets a picture of the view with each saved preset (`snapshot`).
 - vfx-lab: the standalone lab answers ToolHub's online VFX lab (`src/lab/hub.ts`, postMessage) —
   presets are loaded over the effect's JSON and the current config is read back; `?effect=<id>`
   opens an effect directly.

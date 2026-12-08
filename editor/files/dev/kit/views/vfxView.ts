@@ -31,6 +31,16 @@ export interface VfxViewHost {
     moveTo(instance: MapVfxInstanceBase, position: Vector3): void;
     placeOneShot(id: string): void;
     playOneShots(): void;
+    /** Team presets from ToolHub; absent where there is no dev server (the demo). */
+    readonly presets?: VfxPresetHost;
+}
+
+export interface VfxPresetHost {
+    list(entry: VfxDevEntry): Promise<Array<{ id: number; name: string; author: string; mine?: boolean }>>;
+    /** Puts preset `id` on the instance (its look only, not its placement). */
+    apply(entry: VfxDevEntry, instance: MapVfxInstanceBase, id: number): Promise<void>;
+    /** Saves the instance's look as a team preset, asking for a name. */
+    save(entry: VfxDevEntry, instance: MapVfxInstanceBase): Promise<void>;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -146,6 +156,43 @@ export class VfxView {
         badge.classList.toggle("kit-placed", n > 0);
     }
 
+    // ---- Team presets ----------------------------------------------------------------------------
+
+    private presetRow(presets: VfxPresetHost, entry: VfxDevEntry, instance: MapVfxInstanceBase): HTMLElement {
+        const row = el("div", "kit-row");
+        const select = el("select", "kit-select");
+        const placeholder = el("option", "", "Team presets…");
+        placeholder.value = "";
+        select.append(placeholder);
+        select.disabled = true;
+        presets
+            .list(entry)
+            .then((list) => {
+                placeholder.textContent = list.length ? `Team presets (${list.length})…` : "No team presets yet";
+                for (const p of list) {
+                    const option = el("option", "", `${p.name} — ${p.author} · #${p.id}`);
+                    option.value = String(p.id);
+                    select.append(option);
+                }
+                select.disabled = !list.length;
+            })
+            .catch((err: Error) => {
+                placeholder.textContent = "Team presets unavailable";
+                select.title = err.message;
+            });
+        select.addEventListener("change", () => {
+            const id = Number(select.value);
+            select.value = "";
+            if (id) presets.apply(entry, instance, id).then(() => this.render());
+        });
+        row.append(
+            el("span", "kit-tile-hint", "ToolHub"),
+            select,
+            button("Save as team preset", () => void presets.save(entry, instance).then(() => this.render())),
+        );
+        return row;
+    }
+
     // ---- Detail ----------------------------------------------------------------------------------
 
     private renderDetail(entry: VfxDevEntry): void {
@@ -199,6 +246,7 @@ export class VfxView {
         if (entry.burst) actions.append(button("Fire", () => entry.burst!(instance)));
         if (this.host.saveNote) actions.append(el("span", "kit-save-note", this.host.saveNote));
         head.appendChild(actions);
+        if (this.host.presets) head.appendChild(this.presetRow(this.host.presets, entry, instance));
 
         const panel = new ControlPanel(entry.label);
         entry.build(panel, instance, {

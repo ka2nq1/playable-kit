@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "vfx-lab",
     "name": "VFX Lab",
-    "version": "0.5.1",
+    "version": "0.6.0",
     "summary": "Hand-written three.js effects for playables and a lab to tune them live — in the running game on B (docked, or in its own window), or on a standalone page.",
     "description": "Hand-written three.js effects for playables — fire, water, sky, impacts, weapons, ambience — each importing only `three`.\n\nTake only the effects you need: each lands in `src/vfx/effects/<id>` with its JSON config and the shared `src/vfx/core`. The `editor` part is the lab inside the running game (B, or the key you pick here): a grid of effects with live previews — place one on a marker and tune it in place; it opens docked beside the game, ⧉ moves it to its own window. Every installed effect becomes a map effect there by itself. The standalone lab page (`lab`) is optional.",
     "kind": "runtime",

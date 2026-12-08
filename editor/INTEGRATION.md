@@ -11,7 +11,9 @@ Both ship the same core (`dev/kit/**`, `src/kit/**`, the plugin, the scaffolds b
 installed first owns it, the other one shares it. Each adds only its boot file `dev/boot/<tool>.ts`
 and the playable's own key file `dev/hotkeys/<tool>.ts` (picked on the tool's ToolHub page before
 install, or `--set <tool>.hotkey=KeyX`; change it there any time). With both installed, one key
-switches to the other's sections and the same key closes the editor. The editor opens docked beside
+switches to the other's sections and the same key closes the editor. In the VFX lab, every placed effect
+also lists the team's presets from ToolHub (apply one, or save the current look as one) — that needs
+the `toolhub` CLI signed in on the machine (`toolhub login`); without it the list says why. The editor opens docked beside
 the game; ⧉ moves it to its own window (remembered per browser).
 
 For a 3D playable on `@hitplay/playable_template` (three.js). 2D playables are out of scope.

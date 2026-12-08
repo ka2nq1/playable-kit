@@ -20,6 +20,7 @@
  * the project-root `vite.config.js`, so this plugin cannot reach an export even by mistake.
  */
 
+import { execFile } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep } from "node:path";
@@ -27,6 +28,20 @@ import { fileURLToPath } from "node:url";
 
 /** Must match `SAVE_ENDPOINT` in `dev/kit/devSave.ts`. */
 export const SAVE_ENDPOINT = "/__kit/save";
+/** Team VFX presets from ToolHub, through the `toolhub` CLI (its login): GET ?effect=<id>, POST { effect, name, config, public }. */
+export const PRESETS_ENDPOINT = "/__kit/presets";
+
+/** Runs the toolhub CLI in the project; resolves its stdout. */
+function toolhub(cwd, args, stdin) {
+    return new Promise((resolvePromise, reject) => {
+        const child = execFile("toolhub", args, { cwd, timeout: 20000, maxBuffer: 8 * 1024 * 1024 }, (err, stdout, stderr) => {
+            if (err?.code === "ENOENT") reject(new Error("the toolhub CLI is not installed (tool-hub: npm run link, then toolhub login)"));
+            else if (err) reject(new Error((stderr || err.message).trim().split("\n").pop()));
+            else resolvePromise(stdout);
+        });
+        if (stdin !== undefined) child.stdin.end(stdin);
+    });
+}
 
 const DEFAULT_ALLOW = ["src/resources/editor"];
 const MAX_BYTES = 4 * 1024 * 1024;
@@ -90,6 +105,28 @@ export function kitEditorPlugin(options = {}) {
         },
 
         configureServer(server) {
+            server.middlewares.use(PRESETS_ENDPOINT, (req, res) => {
+                const reply = (code, body, type = "application/json") => {
+                    res.statusCode = code;
+                    res.setHeader("Content-Type", type);
+                    res.end(body);
+                };
+                const fail = (err) => reply(502, String(err?.message ?? err), "text/plain");
+                if (req.method === "GET") {
+                    const effect = new URL(req.url ?? "", "http://x").searchParams.get("effect") ?? "";
+                    if (!/^[\w-]+$/.test(effect)) return reply(400, "expected ?effect=<id>", "text/plain");
+                    toolhub(projectRoot, ["presets", effect, "--json"]).then((out) => reply(200, out || "[]"), fail);
+                } else if (req.method === "POST") {
+                    readBody(req)
+                        .then((body) => {
+                            const { effect, name, config, public: shared } = JSON.parse(body);
+                            if (!/^[\w-]+$/.test(effect ?? "") || typeof name !== "string" || !name.trim()) throw new Error("expected { effect, name, config }");
+                            return toolhub(projectRoot, ["presets", "save", effect, name.trim(), ...(shared === false ? ["--private"] : [])], JSON.stringify(config));
+                        })
+                        .then((out) => reply(200, out.trim() || "{}"), fail);
+                } else reply(405, "GET or POST", "text/plain");
+            });
+
             server.middlewares.use(SAVE_ENDPOINT, (req, res, next) => {
                 if (req.method !== "POST") {
                     next();

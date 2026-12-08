@@ -33,7 +33,8 @@ import { buildRouteObjectPicker } from "./panels/routeObjectPicker";
 import { PanelPopout } from "./popout";
 import { NamedPointKeeper } from "./NamedPointKeeper";
 import { VfxPreviewer } from "./preview";
-import { VfxView } from "./views/vfxView";
+import { VfxView, type VfxPresetHost } from "./views/vfxView";
+import { assignPreset, listTeamPresets, saveTeamPreset, type TeamPreset } from "./teamPresets";
 
 /** Live readouts refresh at this interval, in seconds. */
 const REFRESH_INTERVAL = 0.25;
@@ -236,6 +237,7 @@ export class EditorMode {
             oneShots: config.oneShots,
             previewer: this.previewer,
             saveNote,
+            presets: config.saveDisabled ? undefined : this.teamPresets(shell),
             selectedPoint: (entry) => this.selected.get(entry.id),
             selectPoint: (entry, markerId) => {
                 this.selected.set(entry.id, markerId);
@@ -353,6 +355,38 @@ export class EditorMode {
         this.selected.set(entry.id, created.id);
         this.vfxView?.open(entry.id);
         this.shell?.setStatus(`Placed ${created.id} — drag it into place in the game view`, "ok");
+    }
+
+    /** Team presets (ToolHub) for the VFX view: listed per effect, put on a placed instance in place. */
+    private teamPresets(shell: Shell): VfxPresetHost {
+        const cache = new Map<string, TeamPreset[]>();
+        const liveOf = (instance: MapVfxInstanceBase) =>
+            (instance as unknown as { vfx?: { config?: Record<string, unknown>; applyConfig?(): void } }).vfx;
+        return {
+            list: async (entry) => {
+                const list = await listTeamPresets(entry.id);
+                cache.set(entry.id, list);
+                return list.map((p) => ({ id: p.id, name: p.public ? p.name : `${p.name} (private)`, author: p.author?.name ?? "?" }));
+            },
+            apply: async (entry, instance, id) => {
+                const preset = cache.get(entry.id)?.find((p) => p.id === id);
+                const vfx = liveOf(instance);
+                if (!preset || !vfx?.config) return;
+                const changed = assignPreset(vfx.config, preset.config);
+                vfx.applyConfig?.();
+                shell.setStatus(`${entry.label}: preset "${preset.name}" applied (${changed} value${changed === 1 ? "" : "s"}) — Save point keeps it`, "ok");
+            },
+            save: async (entry, instance) => {
+                const name = prompt(`Save ${entry.label.toLowerCase()} as a team preset — name:`)?.trim();
+                if (!name) return;
+                try {
+                    const saved = await saveTeamPreset(entry.id, name, entry.exportConfig(instance));
+                    shell.setStatus(`Team preset "${saved.name}" saved (#${saved.id}) — ToolHub → VFX lab`, "ok");
+                } catch (err) {
+                    shell.setStatus(`Team preset not saved: ${(err as Error).message}`, "error");
+                }
+            },
+        };
     }
 
     private duplicateInstance(entry: VfxDevEntry, instance: MapVfxInstanceBase): void {

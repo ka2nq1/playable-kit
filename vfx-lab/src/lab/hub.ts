@@ -3,8 +3,9 @@
  *
  *   lab → hub   { source: "vfx-lab", type: "ready", effects, effect }   once, at start
  *               { source: "vfx-lab", type: "effect", effect }           whenever the effect changes
- *               { source: "vfx-lab", type: "config", effect, config, request }   answer to "get"
- *   hub → lab   { source: "toolhub", type: "get", request }             the current effect's config
+ *               { source: "vfx-lab", type: "config", effect, config, thumb, request }   answer to "get"
+ *   hub → lab   { source: "toolhub", type: "get", request, thumb? }     the current effect's config
+ *                                                                       (thumb: a 256px WebP of the view)
  *               { source: "toolhub", type: "load", effect, config }     show an effect with a preset
  *                                                                       (config null = its defaults)
  *
@@ -45,6 +46,8 @@ export interface LabHost {
     effects: readonly LabEffectEntry[];
     current(): { id: string; handle: LabEffectHandle | null };
     load(id: string): void;
+    /** The current view as a square image (data URL). */
+    snapshot?(): string | null;
 }
 
 export function connectHub(host: LabHost): (effect: string) => void {
@@ -57,7 +60,8 @@ export function connectHub(host: LabHost): (effect: string) => void {
         if (msg.type === "get") {
             const { id, handle } = host.current();
             const config = (handle?.debug as { config?: unknown } | undefined)?.config;
-            post({ type: "config", effect: id, config: config ? JSON.parse(JSON.stringify(config)) : null, request: msg.request });
+            const thumb = msg.thumb ? (host.snapshot?.() ?? null) : null;
+            post({ type: "config", effect: id, config: config ? JSON.parse(JSON.stringify(config)) : null, thumb, request: msg.request });
         } else if (msg.type === "load" && typeof msg.effect === "string") {
             setPreset(msg.effect, (msg.config as Json | null) ?? null);
             host.load(msg.effect);

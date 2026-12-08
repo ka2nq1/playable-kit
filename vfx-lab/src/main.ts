@@ -75,7 +75,21 @@ function buildPanel(): void {
 let cameraPreset: CameraPresetName = "playable";
 
 loadEffect(currentEntryId);
-notifyHub = connectHub({ effects: EFFECTS, current: () => ({ id: currentEntryId, handle: current }), load: loadEffect });
+notifyHub = connectHub({
+    effects: EFFECTS,
+    current: () => ({ id: currentEntryId, handle: current }),
+    load: loadEffect,
+    // Read right after a render, in the same task: no preserveDrawingBuffer needed.
+    snapshot: () => {
+        app.renderer.render(app.scene, app.camera);
+        const source = app.renderer.domElement;
+        const side = Math.min(source.width, source.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 256;
+        canvas.getContext("2d")?.drawImage(source, (source.width - side) / 2, (source.height - side) / 2, side, side, 0, 0, 256, 256);
+        return canvas.toDataURL("image/webp", 0.8);
+    },
+});
 
 app.onFrame((dt) => {
     environment.update(dt);

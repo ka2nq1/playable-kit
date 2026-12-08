@@ -187,6 +187,20 @@
     white-space: nowrap;
 }
 
+.kit-select {
+    height: 30px;
+    min-width: 0;
+    max-width: 320px;
+    flex: 1;
+    padding: 0 8px;
+    border: 1px solid var(--kit-line);
+    border-radius: 8px;
+    background: var(--kit-raised);
+    color: var(--kit-text);
+    font: inherit;
+    font-size: 12px;
+}
+
 .kit-btn:hover {
     border-color: rgba(255, 255, 255, 0.18);
 }
