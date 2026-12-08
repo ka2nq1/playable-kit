@@ -148,7 +148,8 @@ function attachGameplay(paths: Path[]) {
 }
 
 async function loadDemoJson() {
-  const response = await fetch('/paths/demo.paths.json');
+  // Relative to the page, not '/': the built demo is served from a subfolder (ToolHub demos on GitHub Pages).
+  const response = await fetch(new URL('paths/demo.paths.json', document.baseURI));
   const paths = editor.import(await response.json());
   attachGameplay(paths);
 }

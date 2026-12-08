@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Path editor demo loads its default paths relative to the page, so the built demo (ToolHub, path-editor 0.5.2) shows them from any folder.
 - **ToolHub**: every tool folder has a `toolhub.json`; published to ToolHub (vfx-lab 0.3.1, kit-editor 0.3.1, path-editor 0.5.1, cinematic 0.1.1) with demos and catalog previews (`preview/`). The lab registry finds effect handles by file, so a lab with only some effects builds. Cinematic demo: folder imports (`./kit/cinematic`) resolve in the build.
 - **Cinematic module** (`cinematic/`): projectile shot cinematics from Hostage Shot Window, made game-independent — runtime `src/kit/cinematic/` (`CinematicPlayer`, `ShotTimeline`, slow motion as a screen→world time mapping, key cameras path/follow/orbit, cast, events, bursts, shakes, overlay), the C editor `dev/cinematic/` with `dev/cinematic.config.ts`, `cinematicEditorPlugin.mjs`, and a demo playable (`npm run cinematic:demo`, Range Shot). The game supplies object kinds and event types through `CinematicHost`.
 - New lab effects from Hostage Shot Window, each with an adapter and a demo tile: `glassshatter`, `cupbreak`, `candle`, `maskshatter`, `dustmotes`, `lightshafts`.
