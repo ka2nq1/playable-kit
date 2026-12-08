@@ -50,6 +50,8 @@ export class LabApp {
     private pixelRatioCap = 2;
     private stepRequested = false;
     private readonly onResize = () => this.resize();
+    // The view is not always the window: inside ToolHub it shares the page with the docked panel.
+    private readonly resizeObserver = new ResizeObserver(this.onResize);
 
     constructor(container: HTMLElement) {
         this.renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -67,6 +69,7 @@ export class LabApp {
 
         this.setCameraPreset("playable");
         window.addEventListener("resize", this.onResize);
+        this.resizeObserver.observe(container);
     }
 
     get container(): HTMLElement {
@@ -127,6 +130,7 @@ export class LabApp {
     dispose(): void {
         this.stop();
         window.removeEventListener("resize", this.onResize);
+        this.resizeObserver.disconnect();
         this.controls.dispose();
         this.renderer.dispose();
         this.renderer.domElement.remove();

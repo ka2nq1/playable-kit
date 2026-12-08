@@ -39,6 +39,10 @@ document.body.appendChild(hud);
 app.hud = hud;
 
 let afterShot = 0;
+app.resetShot = () => {
+    afterShot = 0;
+    hud.style.visibility = "";
+};
 fire.addEventListener("click", () => {
     if (app.paused || player.isPlaying) return;
     hud.style.visibility = "hidden";

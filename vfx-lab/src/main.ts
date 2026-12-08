@@ -3,21 +3,40 @@
  * effect is selected in the registry.
  */
 
+import type { Object3D } from "three";
 import { LabApp, type CameraPresetName } from "./lab/LabApp";
-import { Environment } from "./lab/Environment";
-import { ControlPanel } from "./lab/ui/ControlPanel";
+import { BACKDROP_NAMES, BACKDROPS, Environment, type BackdropName } from "./lab/Environment";
+import { ControlPanel, setPanelWords } from "./lab/ui/ControlPanel";
 import { StatsOverlay } from "./lab/ui/StatsOverlay";
 import { EFFECTS, type LabEffectHandle } from "./lab/registry";
-import { connectHub, effectFromUrl } from "./lab/hub";
+import { connectHub, effectFromUrl, hubUiFromUrl, type HubUi } from "./lab/hub";
+import uk from "./lab/ui/uk.json";
 
 const container = document.getElementById("app");
 if (!container) throw new Error("vfx-lab: #app container is missing from index.html");
 
+const hubUi = hubUiFromUrl();
+
+/** Inside ToolHub: its theme (panel.css, `.vl-hub`) and its language for the panel. */
+function applyUi(ui: HubUi | null): void {
+    const root = document.documentElement;
+    root.classList.toggle("vl-hub", !!ui);
+    if (ui) root.dataset.theme = ui.theme;
+    root.lang = ui?.lang ?? "en";
+    setPanelWords(ui?.lang === "uk" ? uk : null);
+}
+applyUi(hubUi);
+
+// Before the renderer: docked inside ToolHub the panel takes its width from the view.
+const panel = new ControlPanel("VFX Lab", "three.js");
+document.body.appendChild(panel.dom);
+
 const app = new LabApp(container);
 const environment = new Environment(app.scene);
 
-const panel = new ControlPanel("VFX Lab", "three.js");
-document.body.appendChild(panel.dom);
+const BACKDROP_KEY = "vfx-lab.backdrop";
+const savedBackdrop = localStorage.getItem(BACKDROP_KEY);
+if (savedBackdrop && savedBackdrop in BACKDROPS) environment.backdrop = savedBackdrop as BackdropName;
 
 const stats = new StatsOverlay();
 document.body.appendChild(stats.dom);
@@ -25,6 +44,50 @@ document.body.appendChild(stats.dom);
 let currentEntryId = effectFromUrl(EFFECTS) ?? EFFECTS[0].id;
 let notifyHub: ((effect: string) => void) | null = null;
 let current: LabEffectHandle | null = null;
+
+/**
+ * What an effect may borrow from the lab (set, camera, scene), taken before it is created and put
+ * back after it is gone. Effects restore what they borrow themselves; this is the backstop, so a
+ * missed restore can never carry one effect's set, sky or framing into the next.
+ */
+function snapshotHost() {
+    const { camera, controls } = app;
+    return {
+        children: new Set<Object3D>(app.scene.children),
+        glow: environment.glow,
+        terrain: environment.terrainVisible,
+        grid: environment.gridVisible,
+        position: camera.position.clone(),
+        target: controls.target.clone(),
+        fov: camera.fov,
+        near: camera.near,
+        far: camera.far,
+        minDistance: controls.minDistance,
+        maxDistance: controls.maxDistance,
+        maxPolarAngle: controls.maxPolarAngle,
+    };
+}
+
+function restoreHost(s: ReturnType<typeof snapshotHost>): void {
+    const { camera, controls } = app;
+    for (const child of [...app.scene.children]) if (!s.children.has(child)) app.scene.remove(child);
+    environment.glow = s.glow;
+    environment.terrainVisible = s.terrain;
+    environment.gridVisible = s.grid;
+    environment.applyToScene();
+    camera.position.copy(s.position);
+    camera.fov = s.fov;
+    camera.near = s.near;
+    camera.far = s.far;
+    camera.updateProjectionMatrix();
+    controls.target.copy(s.target);
+    controls.minDistance = s.minDistance;
+    controls.maxDistance = s.maxDistance;
+    controls.maxPolarAngle = s.maxPolarAngle;
+    controls.update();
+}
+
+let hostBefore: ReturnType<typeof snapshotHost> | null = null;
 
 function loadEffect(id: string): void {
     const entry = EFFECTS.find((e) => e.id === id) ?? EFFECTS[0];
@@ -34,6 +97,8 @@ function loadEffect(id: string): void {
         app.scene.remove(current.object3d);
         current.dispose();
     }
+    if (hostBefore) restoreHost(hostBefore);
+    hostBefore = snapshotHost();
     current = entry.create({ app, environment, rebuildPanel: buildPanel });
     app.scene.add(current.object3d);
 
@@ -44,14 +109,21 @@ function loadEffect(id: string): void {
 function buildPanel(): void {
     panel.clear();
 
-    const effects = panel.folder("Effect");
-    effects.list(
-        EFFECTS.map((e) => ({ value: e.id, label: e.label, hint: e.hint, group: e.group })),
-        () => currentEntryId,
-        (v) => loadEffect(v),
-    );
+    // ToolHub picks the effect in its own sidebar.
+    if (!hubUi) {
+        const effects = panel.folder("Effect");
+        effects.list(
+            EFFECTS.map((e) => ({ value: e.id, label: e.label, hint: e.hint, group: e.group })),
+            () => currentEntryId,
+            (v) => loadEffect(v),
+        );
+    }
 
     const lab = panel.folder("Lab");
+    lab.select("Background", BACKDROP_NAMES, () => environment.backdrop, (v) => {
+        environment.backdrop = v;
+        localStorage.setItem(BACKDROP_KEY, v);
+    });
     lab.select(
         "Camera",
         ["playable", "close", "wide", "top"] as const satisfies readonly CameraPresetName[],
@@ -79,6 +151,10 @@ notifyHub = connectHub({
     effects: EFFECTS,
     current: () => ({ id: currentEntryId, handle: current }),
     load: loadEffect,
+    ui: (ui) => {
+        applyUi(ui);
+        buildPanel();
+    },
     // Read right after a render, in the same task: no preserveDrawingBuffer needed.
     snapshot: () => {
         app.renderer.render(app.scene, app.camera);

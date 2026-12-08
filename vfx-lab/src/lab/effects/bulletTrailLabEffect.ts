@@ -1,6 +1,6 @@
 /**
- * Lab wrapper for {@link BulletTrailVfx}: loops the demo flight (stand-in round included) across
- * the pit at eye height.
+ * Lab wrapper for {@link BulletTrailVfx}: the round hovers at eye height over the pit with the
+ * trail playing on behind it, framed close; "Fly-by" sends one shot across instead.
  *
  * Every slider writes the config the effect reads on its next pose, so changes land mid-flight.
  * "Copy JSON" exports the config in the shape of `bullettrail-vfx.json`.
@@ -17,10 +17,18 @@ import rawConfig from "../../vfx/effects/bullettrail/bullettrail-vfx.json";
 import type { LabEffectContext, LabEffectHandle } from "../registry";
 import type { ControlPanel } from "../ui/ControlPanel";
 
-export function createBulletTrailLabEffect(_ctx: LabEffectContext): LabEffectHandle {
+/** Beside and a little ahead of the round, so it and the first metres of trail fill the frame. */
+const CAMERA = { position: [0.42, 1.3, 0.62] as const, target: [-0.12, 1.2, 0] as const };
+
+export function createBulletTrailLabEffect(ctx: LabEffectContext): LabEffectHandle {
     const trail = new BulletTrailVfx(rawConfig);
     trail.object3d.position.set(0, 1.2, 0);
     trail.start();
+
+    // The host puts its camera back when the effect changes.
+    ctx.app.camera.position.set(...CAMERA.position);
+    ctx.app.controls.target.set(...CAMERA.target);
+    ctx.app.controls.update();
 
     const cfg = trail.config;
     let preset: BulletTrailPresetId = "copper";
@@ -56,8 +64,8 @@ export function createBulletTrailLabEffect(_ctx: LabEffectContext): LabEffectHan
             });
             main.readout("Look", () => bulletTrailPresetLabel(preset));
             main.buttons(
-                { label: "Fire", onClick: () => trail.burst() },
-                { label: "Loop", onClick: () => trail.start() },
+                { label: "Hover", onClick: () => trail.start() },
+                { label: "Fly-by", onClick: () => trail.burst() },
                 { label: "Stop", onClick: () => trail.stop() },
             );
             main.note("A preset replaces every look setting below; tweak from there.");
@@ -104,10 +112,10 @@ export function createBulletTrailLabEffect(_ctx: LabEffectContext): LabEffectHan
             wake.color("Colour", () => w.color, (v) => (w.color = v));
 
             const demo = panel.folder("Demo flight", false);
-            demo.slider("Distance, m", { min: 2, max: 120, step: 1 }, () => d.distance, (v) => (d.distance = v));
             demo.slider("Speed, m/s", { min: 10, max: 1200, step: 10 }, () => d.speed, (v) => (d.speed = v));
             demo.slider("Slow motion", { min: 0.001, max: 1, step: 0.001 }, () => d.timeScale, (v) => (d.timeScale = v));
-            demo.slider("Pause, s", { min: 0, max: 5, step: 0.05 }, () => d.pause, (v) => (d.pause = v));
+            demo.slider("Fly-by distance, m", { min: 2, max: 120, step: 1 }, () => d.distance, (v) => (d.distance = v));
+            demo.slider("Hover again after, s", { min: 0, max: 5, step: 0.05 }, () => d.pause, (v) => (d.pause = v));
             demo.toggle("Show round", () => d.round, (v) => (d.round = v));
 
             const out = panel.folder("Config", false);

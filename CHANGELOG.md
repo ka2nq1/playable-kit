@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- vfx-lab 0.7.0: the bullet trail's demo holds the round still (the sniper playables' own bullet,
+  `bullettrail/round.ts`) with the air and the trail streaming past — `start()` is the hover,
+  `burst()` one fly-by; the editor preview follows. Lab backdrops (volcano, studio dark/grey,
+  daylight, night, white) with their own light, remembered across effects. Switching effects puts
+  the lab's set, sky, fog and camera back (the sky no longer leaves its colour in the background).
+  Inside ToolHub (`?hub=1&lang&theme`) the panel docks beside the view in ToolHub's look, in
+  Ukrainian (`src/lab/ui/uk.json`) when the hub is.
+- Cinematic demo: FIRE is back after leaving the editor, also when it was opened mid-shot (cinematic 0.2.1).
 - In-game VFX lab (B): **team presets** from ToolHub on every placed effect — a list to apply one
   (look only, not placement; Save point keeps it) and "Save as team preset". Goes through the dev
   server (`/__kit/presets` in `kitEditorPlugin.mjs`) and the `toolhub` CLI's login; off in the demo.

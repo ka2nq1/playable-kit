@@ -87,6 +87,7 @@ export class EnvironmentSync {
     // Per-frame scratch.
     private readonly tmpColor = new Color();
     private readonly tmpColorB = new Color();
+    private readonly backgroundColor = new Color();
 
     constructor(targets: SkyLightTargets) {
         this.scene = targets.scene ?? null;
@@ -159,9 +160,10 @@ export class EnvironmentSync {
         if (!this.scene) return;
         // Only useful as a fallback for the frames before the sky draws, or if it is disabled —
         // the sky itself overdraws the clear colour everywhere it is allowed to draw.
-        this.tmpColor.copy(resolveColor(config.sky.horizonColor));
-        if (this.scene.background instanceof Color) this.scene.background.copy(this.tmpColor);
-        else this.scene.background = this.tmpColor.clone();
+        // Its own Color, never the scene's: writing into the host's background would leave the
+        // sky's colour behind in it after dispose, since restoring puts back that same object.
+        this.backgroundColor.copy(resolveColor(config.sky.horizonColor));
+        if (this.scene.background !== this.backgroundColor) this.scene.background = this.backgroundColor;
         this.backgroundActive = true;
     }
 

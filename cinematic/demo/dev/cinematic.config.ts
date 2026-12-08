@@ -30,7 +30,10 @@ export default defineCinematicEditor({
     onFrame: (callback) => app.onFrame(callback),
     setPaused: (paused) => {
         app.paused = paused;
-        if (paused) app.player.stop();
+        if (paused) {
+            app.player.stop();
+            app.resetShot();
+        }
     },
     onEnable: () => {
         app.hud.style.display = "none";

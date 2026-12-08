@@ -14,4 +14,6 @@ export const app = {} as {
     clock: number;
     onFrame(callback: (dt: number) => void): void;
     hud: HTMLElement;
+    /** Drops a shot cut short (the editor opened mid-play): FIRE is back, the scope view resumes. */
+    resetShot(): void;
 };

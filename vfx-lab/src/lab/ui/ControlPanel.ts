@@ -35,6 +35,19 @@ interface Binding {
     sync(): void;
 }
 
+/**
+ * The words the panel shows instead of its English labels (ToolHub's lab in Ukrainian). Values,
+ * option ids and readouts are never translated — only what a person reads; a missing word stays
+ * English. The English stays in each label's tooltip, so a label still maps to the code.
+ */
+let words: Record<string, string> | null = null;
+
+export function setPanelWords(next: Record<string, string> | null): void {
+    words = next;
+}
+
+const tr = (text: string): string => words?.[text] ?? text;
+
 /** Panel state that has to outlive `clear()`, since switching effect rebuilds every control. */
 interface PanelState {
     listFilter: string;
@@ -52,7 +65,7 @@ export class Folder {
         this.dom.className = "vl-folder";
         this.dom.open = open;
         const summary = document.createElement("summary");
-        summary.textContent = title;
+        summary.textContent = tr(title);
         this.dom.appendChild(summary);
     }
 
@@ -61,7 +74,7 @@ export class Folder {
         row.className = label === null ? "vl-row vl-wide" : "vl-row";
         if (label !== null) {
             const l = document.createElement("label");
-            l.textContent = label;
+            l.textContent = tr(label);
             l.title = label;
             row.appendChild(l);
         }
@@ -215,7 +228,7 @@ export class Folder {
         for (const opt of options) {
             const o = document.createElement("option");
             o.value = opt;
-            o.textContent = opt;
+            o.textContent = tr(opt);
             el.appendChild(o);
         }
         el.value = get();
@@ -242,7 +255,7 @@ export class Folder {
         const search = document.createElement("input");
         search.type = "text";
         search.className = "vl-list-search";
-        search.placeholder = "filter…";
+        search.placeholder = tr("filter…");
         search.spellcheck = false;
         search.value = this.state.listFilter;
 
@@ -263,14 +276,14 @@ export class Folder {
             let group: string | undefined;
 
             for (const item of items) {
-                const haystack = `${item.label} ${item.hint ?? ""} ${item.group ?? ""} ${item.value}`.toLowerCase();
+                const haystack = `${item.label} ${tr(item.label)} ${item.hint ?? ""} ${item.group ?? ""} ${item.value}`.toLowerCase();
                 if (!terms.every((t) => haystack.includes(t))) continue;
 
                 if (item.group !== undefined && item.group !== group) {
                     group = item.group;
                     const head = document.createElement("div");
                     head.className = "vl-list-group";
-                    head.textContent = item.group;
+                    head.textContent = tr(item.group);
                     scroll.appendChild(head);
                 }
 
@@ -278,7 +291,7 @@ export class Folder {
                 btn.className = "vl-item";
                 btn.type = "button";
                 const name = document.createElement("b");
-                name.textContent = item.label;
+                name.textContent = tr(item.label);
                 btn.appendChild(name);
                 if (item.hint) {
                     const hint = document.createElement("small");
@@ -293,7 +306,7 @@ export class Folder {
             if (rows.size === 0) {
                 const empty = document.createElement("div");
                 empty.className = "vl-list-empty";
-                empty.textContent = "no match";
+                empty.textContent = tr("no match");
                 scroll.appendChild(empty);
             }
             sync();
@@ -317,7 +330,7 @@ export class Folder {
         for (const item of items) {
             const btn = document.createElement("button");
             btn.className = item.primary ? "vl-btn vl-primary" : "vl-btn";
-            btn.textContent = item.label;
+            btn.textContent = tr(item.label);
             btn.addEventListener("click", item.onClick);
             ctl.appendChild(btn);
         }
@@ -339,7 +352,7 @@ export class Folder {
     note(text: string): this {
         const p = document.createElement("p");
         p.className = "vl-note";
-        p.textContent = text;
+        p.textContent = tr(text);
         this.dom.appendChild(p);
         return this;
     }

@@ -12,18 +12,18 @@ import {
 import { BulletTrailVfx, type BulletTrailConfig } from "../../../src/vfx/effects/bullettrail";
 
 /**
- * A close-up of a round flying with the trail being tuned, inside the panel itself: the placed
- * point can be anywhere (behind a wall, off screen), and the real shot is a whole cinematic away.
+ * A close-up of the round with the trail being tuned, inside the panel itself: the placed point
+ * can be anywhere (behind a wall, off screen), and the real shot is a whole cinematic away.
  *
  * It is its own copy of the effect on its own small renderer, reading the edited config every
- * frame, so every slider shows at once. The camera rides beside the round the way the bullet cam
- * does, over a grid that gives the flight its speed. It stops and frees the GPU when the panel
- * is rebuilt or closed (the canvas leaves the document).
+ * frame, so every slider shows at once. The round hovers in place (the effect's `start()`) with
+ * the air and the trail streaming past it, framed from beside it the way the bullet cam is. It
+ * stops and frees the GPU when the panel is rebuilt or closed (the canvas leaves the document).
  */
 
 const WIDTH = 360;
 const HEIGHT = 200;
-// The demo's own flight: long enough for the whole trail, slow enough to read the round.
+// The hover's air speed: slow enough to read the round and the trail breaking up behind it.
 const FLIGHT = { distance: 14, speed: 600, timeScale: 0.004, pause: 0.3, round: true };
 const CAMERA_OFFSET = new Vector3(-0.42, 0.07, 0.2);
 const LOOK_AHEAD = new Vector3(-0.08, 0, 0);
@@ -78,7 +78,7 @@ export function mountBulletTrailPreview(parent: HTMLElement, source: BulletTrail
         renderer.render(scene, camera);
         requestAnimationFrame(frame);
     };
-    camera.position.set(-6, 0, 0).add(CAMERA_OFFSET);
-    camera.lookAt(look.set(-6, 0, 0).add(LOOK_AHEAD));
+    camera.position.copy(CAMERA_OFFSET);
+    camera.lookAt(look.copy(LOOK_AHEAD));
     requestAnimationFrame(frame);
 }

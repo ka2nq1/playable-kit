@@ -8,6 +8,10 @@
  *                                                                       (thumb: a 256px WebP of the view)
  *               { source: "toolhub", type: "load", effect, config }     show an effect with a preset
  *                                                                       (config null = its defaults)
+ *               { source: "toolhub", type: "ui", lang, theme }          the hub's language / theme changed
+ *
+ * The hub frames the lab with `?hub=1&lang=<en|uk>&theme=<dark|light>`: the panel then docks beside
+ * the view in ToolHub's look and language, and leaves the effect picker to the hub.
  *
  * A preset is applied the way a playable gets it: its values over the effect's JSON
  * (`src/vfx/effects/<id>/<id>-vfx.json`), then the effect is rebuilt from that JSON. Standalone,
@@ -42,12 +46,26 @@ function setPreset(effect: string, config: Json | null): void {
     Object.assign(raw, next);
 }
 
+export interface HubUi {
+    lang: string;
+    theme: "dark" | "light";
+}
+
+/** The look and language ToolHub asked for in the URL, or null outside ToolHub. */
+export function hubUiFromUrl(): HubUi | null {
+    const q = new URLSearchParams(location.search);
+    if (!q.has("hub")) return null;
+    return { lang: q.get("lang") ?? "en", theme: q.get("theme") === "light" ? "light" : "dark" };
+}
+
 export interface LabHost {
     effects: readonly LabEffectEntry[];
     current(): { id: string; handle: LabEffectHandle | null };
     load(id: string): void;
     /** The current view as a square image (data URL). */
     snapshot?(): string | null;
+    /** The hub's language or theme changed. */
+    ui?(ui: HubUi): void;
 }
 
 export function connectHub(host: LabHost): (effect: string) => void {
@@ -65,6 +83,8 @@ export function connectHub(host: LabHost): (effect: string) => void {
         } else if (msg.type === "load" && typeof msg.effect === "string") {
             setPreset(msg.effect, (msg.config as Json | null) ?? null);
             host.load(msg.effect);
+        } else if (msg.type === "ui") {
+            host.ui?.({ lang: String(msg.lang ?? "en"), theme: msg.theme === "light" ? "light" : "dark" });
         }
     });
 

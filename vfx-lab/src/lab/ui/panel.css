@@ -389,3 +389,198 @@
     z-index: 10;
     pointer-events: none;
 }
+
+/*
+ * Inside ToolHub's online lab (`?hub=1`, `html.vl-hub`): ToolHub's tokens, light or dark, and the
+ * panel docked as a full-height column beside the view instead of floating over it.
+ */
+html.vl-hub {
+    --vl-bg: #131723;
+    --vl-bg-solid: #131723;
+    --vl-field: #1b2130;
+    --vl-line: #2a3246;
+    --vl-text: #e6e8ef;
+    --vl-muted: #8b93a7;
+    --vl-accent: #7c5cff;
+    --vl-accent-soft: #a78bff;
+    --vl-accent-dim: rgba(124, 92, 255, 0.2);
+    --vl-page: #0b0d12;
+    color-scheme: dark;
+}
+
+html.vl-hub[data-theme="light"] {
+    --vl-bg: #ffffff;
+    --vl-bg-solid: #ffffff;
+    --vl-field: #eef0f5;
+    --vl-line: #dfe3ec;
+    --vl-text: #161a24;
+    --vl-muted: #5b6377;
+    --vl-accent-soft: #6345ea;
+    --vl-accent-dim: rgba(124, 92, 255, 0.14);
+    --vl-page: #f5f6fa;
+    color-scheme: light;
+}
+
+html.vl-hub,
+html.vl-hub body {
+    background: var(--vl-page);
+}
+
+html.vl-hub body {
+    display: flex;
+}
+
+html.vl-hub #app {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+html.vl-hub .vl-panel {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    flex: none;
+    width: 380px;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-left: 1px solid var(--vl-line);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--vl-bg-solid);
+    font: 13px/1.45 Inter, system-ui, sans-serif;
+}
+
+html.vl-hub .vl-head {
+    display: none;
+}
+
+html.vl-hub .vl-body {
+    flex: 1;
+    padding-bottom: 16px;
+}
+
+html.vl-hub .vl-body::-webkit-scrollbar-thumb,
+html.vl-hub .vl-list-scroll::-webkit-scrollbar-thumb {
+    background: var(--vl-line);
+}
+
+html.vl-hub .vl-folder > summary {
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html.vl-hub .vl-folder:first-child > summary {
+    border-top: 0;
+}
+
+html.vl-hub .vl-row {
+    grid-template-columns: 136px 1fr;
+    padding: 4px 16px;
+    min-height: 28px;
+}
+
+html.vl-hub .vl-note {
+    padding: 2px 16px 8px;
+    font-size: 12px;
+}
+
+html.vl-hub .vl-panel input[type="range"] {
+    height: 4px;
+    background: var(--vl-field);
+    box-shadow: inset 0 0 0 1px var(--vl-line);
+}
+
+html.vl-hub .vl-panel input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+html.vl-hub .vl-num,
+html.vl-hub .vl-panel select,
+html.vl-hub .vl-list-search {
+    background: var(--vl-field);
+    border: 1px solid var(--vl-line);
+    border-radius: 6px;
+    font: 12px/1.4 Inter, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    padding: 3px 6px;
+}
+
+html.vl-hub .vl-num {
+    width: 54px;
+}
+
+html.vl-hub .vl-panel select {
+    height: 28px;
+}
+
+html.vl-hub .vl-panel input[type="checkbox"] {
+    width: 30px;
+    height: 17px;
+    background: var(--vl-field);
+    box-shadow: inset 0 0 0 1px var(--vl-line);
+}
+
+html.vl-hub .vl-panel input[type="checkbox"]::after {
+    width: 13px;
+    height: 13px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+html.vl-hub .vl-panel input[type="checkbox"]:checked {
+    background: var(--vl-accent);
+    box-shadow: none;
+}
+
+html.vl-hub .vl-panel input[type="color"] {
+    width: 34px;
+    height: 22px;
+    border-radius: 6px;
+}
+
+html.vl-hub .vl-btn {
+    height: 30px;
+    background: var(--vl-field);
+    border-radius: 8px;
+    font: 500 12px/1 Inter, system-ui, sans-serif;
+}
+
+html.vl-hub .vl-btn:hover {
+    background: var(--vl-accent-dim);
+    border-color: var(--vl-accent);
+}
+
+html.vl-hub .vl-btn.vl-primary {
+    background: var(--vl-accent);
+    border-color: var(--vl-accent);
+    color: #fff;
+}
+
+html.vl-hub .vl-item:hover {
+    background: var(--vl-field);
+}
+
+html.vl-hub .vl-item.vl-on > b {
+    color: var(--vl-accent-soft);
+}
+
+html.vl-hub .vl-stats {
+    position: absolute;
+    background: var(--vl-bg);
+    font-size: 11px;
+}
+
+html.vl-hub .vl-stats b {
+    color: var(--vl-accent-soft);
+}

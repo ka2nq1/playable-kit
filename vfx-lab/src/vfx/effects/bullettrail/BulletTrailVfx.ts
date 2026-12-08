@@ -17,8 +17,10 @@
  *     trail.pose(path, metresFlown, worldSeconds, screenSeconds);  // the host drives it
  *     trail.hide();                                                // no shot in the air
  *
- * Without a host driving it, `burst()` flies a straight demo shot along the object's local X and
- * `start()` loops it, with a stand-in round at the head — what the lab and the editors show.
+ * Without a host driving it, `start()` holds the round still at the object's origin, heading along
+ * its local X, while the air streams past and the trail plays on and on — what the lab and the
+ * editors show; `burst()` flies one straight shot past instead. The round shown is the sniper
+ * playables' own bullet (`round.ts`).
  */
 
 import {
@@ -26,14 +28,12 @@ import {
     BufferAttribute,
     BufferGeometry,
     Color,
-    ConeGeometry,
-    CylinderGeometry,
     DoubleSide,
     DynamicDrawUsage,
     Group,
     InstancedBufferGeometry,
+    Material,
     Mesh,
-    MeshStandardMaterial,
     Quaternion,
     ShaderMaterial,
     Vector3,
@@ -42,6 +42,7 @@ import { resolveColor } from "../../core/colorCache";
 import { addInstancedAttribute, createQuadGeometry, flushPrefix } from "../../core/instancing";
 import type { VfxEffect } from "../../core/VfxEffect";
 import { MAX_SEGMENTS, MAX_SPARKS, normalizeBulletTrailConfig, type BulletTrailConfig } from "./config";
+import { createBulletRoundMesh } from "./round";
 
 /** The flight the trail follows. Distances are arc length in metres from the muzzle. */
 export interface BulletTrailPath {
@@ -296,6 +297,27 @@ class LinePath implements BulletTrailPath {
     }
 }
 
+/**
+ * The hovering demo: the round holds still at `centre` and the path slides back under it, so the
+ * air (the noise is anchored to path distance), the sparks and the wake stream past a round that
+ * never moves. Endless: `length` never runs out.
+ */
+class HoverPath implements BulletTrailPath {
+    readonly centre = new Vector3();
+    readonly dir = new Vector3(1, 0, 0);
+    readonly length = Infinity;
+    metresPerSecond = 1;
+    /** Path distance at the round. */
+    head = 0;
+
+    pointAt(distance: number, out: Vector3): Vector3 {
+        return out.copy(this.centre).addScaledVector(this.dir, distance - this.head);
+    }
+}
+
+/** Past this many metres the hover starts over: float32 noise along the path gets coarse. */
+const HOVER_WRAP = 50000;
+
 export class BulletTrailVfx implements VfxEffect {
     readonly id = "bullettrail";
     readonly object3d: Group;
@@ -326,15 +348,18 @@ export class BulletTrailVfx implements VfxEffect {
     private readonly wake: Mesh;
     private readonly wakeMaterial: ShaderMaterial;
 
-    // Brass stand-in for the round, shown on demo flights only: a host draws its own round.
+    // The round, shown on demo flights only: a host draws its own round.
     private readonly round: Group;
-    private readonly roundMaterial = new MeshStandardMaterial({ color: 0xc8913f, metalness: 0.85, roughness: 0.3 });
     private readonly turn = new Quaternion();
 
     private readonly demoPath = new LinePath();
+    private readonly hoverPath = new HoverPath();
     private readonly demoCentre = new Vector3();
     private demoActive = false;
-    private looping = false;
+    private hovering = false;
+    /** A fly-by interrupted the hover: it comes back `demo.pause` after the shot. */
+    private resumeHover = false;
+    private hoverWorld = 0;
     private demoWorld = 0;
     private demoWait = 0;
     private demoEnd = 0;
@@ -416,10 +441,7 @@ export class BulletTrailVfx implements VfxEffect {
         this.wake = new Mesh(createWakeGeometry(), this.wakeMaterial);
 
         this.round = new Group();
-        const body = new Mesh(new CylinderGeometry(0.0085, 0.0085, 0.03, 16), this.roundMaterial);
-        const tip = new Mesh(new ConeGeometry(0.0085, 0.022, 16), this.roundMaterial);
-        tip.position.y = 0.026;
-        this.round.add(body, tip);
+        this.round.add(createBulletRoundMesh());
         this.round.visible = false;
         this.object3d.add(this.round);
 
@@ -465,9 +487,9 @@ export class BulletTrailVfx implements VfxEffect {
         this.poseWake(screenTime);
     }
 
-    /** A demo flight is running or looping. */
+    /** A demo flight or the hover is running. */
     get demoRunning(): boolean {
-        return this.looping || this.demoActive;
+        return this.hovering || this.demoActive || this.resumeHover;
     }
 
     hide(): void {
@@ -479,19 +501,27 @@ export class BulletTrailVfx implements VfxEffect {
         this.flying = false;
     }
 
-    /** Loops the demo flight until `stop()`. */
+    /**
+     * Holds the round still at the origin (local), heading along local X, with the trail playing
+     * behind it until `stop()`. It starts a whole trail in, not at the muzzle.
+     */
     start(): void {
-        this.looping = true;
-        if (!this.demoActive) this.burst();
+        this.demoActive = false;
+        this.resumeHover = false;
+        this.hovering = true;
+        this.hoverWorld = 0;
     }
 
     stop(): void {
-        this.looping = false;
+        this.hovering = false;
+        this.resumeHover = false;
     }
 
     /** One demo flight across the effect's local X, centred on `position` (local) or the origin. */
     burst(position?: Vector3 | null): void {
         if (!this.config.enabled) return;
+        if (this.hovering) this.resumeHover = true;
+        this.hovering = false;
         const demo = this.config.demo;
         this.demoCentre.copy(position ?? this.p.set(0, 0, 0));
         this.object3d.updateWorldMatrix(true, false);
@@ -510,8 +540,12 @@ export class BulletTrailVfx implements VfxEffect {
     update(dt: number): void {
         if (dt <= 0) return;
         this.screenClock += dt;
+        if (this.hovering) {
+            this.updateHover(dt);
+            return;
+        }
         if (!this.demoActive) {
-            if (this.looping && this.config.enabled && (this.demoWait += dt) >= this.config.demo.pause) this.burst();
+            if (this.resumeHover && (this.demoWait += dt) >= this.config.demo.pause) this.start();
             return;
         }
         const demo = this.config.demo;
@@ -525,6 +559,34 @@ export class BulletTrailVfx implements VfxEffect {
             return;
         }
         this.pose(this.demoPath, travelled, this.demoWorld, this.screenClock);
+        this.showRound();
+    }
+
+    private updateHover(dt: number): void {
+        if (!this.config.enabled) {
+            this.hide();
+            return;
+        }
+        const demo = this.config.demo;
+        const path = this.hoverPath;
+        const speed = Math.max(1e-3, demo.speed);
+        const lead = this.config.trail.length + this.config.trail.gap + 1;
+        this.hoverWorld += Math.min(dt, 0.1) * demo.timeScale;
+        let travelled = lead + this.hoverWorld * speed;
+        if (travelled > HOVER_WRAP) {
+            this.hoverWorld = 0;
+            travelled = lead;
+        }
+        this.object3d.updateWorldMatrix(true, false);
+        this.object3d.localToWorld(path.centre.set(0, 0, 0));
+        path.dir.set(1, 0, 0).transformDirection(this.object3d.matrixWorld);
+        path.metresPerSecond = speed;
+        path.head = travelled;
+        this.pose(path, travelled, travelled / speed, this.screenClock);
+        this.showRound();
+    }
+
+    private showRound(): void {
         this.round.visible = this.flying && this.config.demo.round;
         if (this.round.visible) {
             this.round.position.copy(this.roundPosition);
@@ -534,6 +596,8 @@ export class BulletTrailVfx implements VfxEffect {
     }
 
     reset(): void {
+        this.hovering = false;
+        this.resumeHover = false;
         this.demoActive = false;
         this.demoWait = 0;
         this.hide();
@@ -548,8 +612,10 @@ export class BulletTrailVfx implements VfxEffect {
         this.sparkMaterial.dispose();
         this.wake.geometry.dispose();
         this.wakeMaterial.dispose();
-        this.round.traverse((child) => (child as Mesh).geometry?.dispose());
-        this.roundMaterial.dispose();
+        this.round.traverse((child) => {
+            (child as Mesh).geometry?.dispose();
+            ((child as Mesh).material as Material | undefined)?.dispose?.();
+        });
     }
 
     private placeRound(path: BulletTrailPath, travelled: number): void {

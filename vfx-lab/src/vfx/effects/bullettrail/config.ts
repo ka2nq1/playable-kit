@@ -81,15 +81,15 @@ export interface BulletTrailWakeConfig {
 }
 
 export interface BulletTrailDemoConfig {
-    /** Metres of the straight demo flight, along the effect's local X. */
+    /** Metres of the straight fly-by (`burst()`), along the effect's local X. */
     distance: number;
     /** Metres per world second. */
     speed: number;
     /** World seconds per screen second: the slow motion of the demo. */
     timeScale: number;
-    /** Screen seconds between looped demo flights. */
+    /** Screen seconds after a fly-by before the hover comes back. */
     pause: number;
-    /** Shows a stand-in round on demo flights. */
+    /** Shows the round on demo flights. */
     round: boolean;
 }
 
