@@ -32,27 +32,27 @@ through `src/vfx/core/config.ts`), `index.ts`, `<id>-vfx.json`; a handle in
 
 The hard part — do it yourself on the main model, never delegate shaders or visual logic.
 
-## 3. Bring it into the playable
+## 3. Publish it and bring it into the playable
 
-```
-node KIT/scripts/kit.mjs copy <playable> vfx-lab/src/vfx/core src/vfx/core            # once per playable
-node KIT/scripts/kit.mjs copy <playable> vfx-lab/src/vfx/effects/<id> src/vfx/effects/<id>
-```
-
-A new effect also gets its adapter in the kit first — `KIT/vfx/adapters/<id>/` (copy the closest
-one: `src/controllers/VFX/<Name>C.ts` with `defineMapVfx`, `dev/vfx/entries/<id>.ts` with `vfxEntry`;
-the generated controls usually suffice, add a `schema` for bad ranges). Register it in the demo
+A new effect also gets its adapter in the kit — `KIT/vfx/adapters/<id>/` (copy the closest one:
+`src/controllers/VFX/<Name>C.ts` with `defineMapVfx`, `dev/vfx/entries/<id>.ts` with `vfxEntry`; the
+generated controls usually suffice, add a `schema` for bad ranges). Register it in the demo
 (`KIT/demo/src/game/vfx.ts` and `KIT/demo/dev/vfx/registry.ts`) so it shows in the public demo's grid.
 
-Then into the playable, per ADAPTER.md: `kit.mjs copy` of `vfx/adapters/<id>/src` → `src` and
-`/dev` → `dev`, one import in `dev/vfx/registry.ts`, `<Name>C.init()` in the game next to the other
-map effects. Editor not installed in this playable → stop and offer `/kit-install-editor` first.
+Then in the kit: `node vfx-lab/toolhub/modules.mjs` (adds `effect/<id>`, `adapter/<id>`, `lab/<id>`
+to the manifest), a CHANGELOG line, bump `version` in `vfx-lab/toolhub.json`, and — after asking —
+`toolhub preview vfx-lab` if the lab's first screen changed, `toolhub publish vfx-lab`.
+
+Into the playable: `toolhub add vfx-lab=<id>,adapter/<id> --dry-run`, then for real (an existing
+playable with other lab effects: `toolhub update vfx-lab` first). Then per ADAPTER.md: one import in
+`dev/vfx/registry.ts`, `<Name>C.init()` in the game next to the other map effects. Editor not
+installed → stop and offer `/kit-install-editor` first.
 
 Never place the effect by writing coordinates into `placements.json` — the user places it with
 V → VFX → its tile → "+ Place". Event effects: wire a gameplay trigger only if the user named one.
 
 ## 4. Report
 
-Files in the kit, files in the playable, how to see it (lab: `npm run lab` in KIT; demo: `npm run demo`
-in KIT, or the public demo after the push; playable: V → VFX → its tile), what is unverified; the
-size cost is unknown until an export. Offer in one line to commit and push the kit.
+Files in the kit, the published vfx-lab version, files in the playable, how to see it (lab:
+`npm run lab` in KIT; ToolHub: the vfx-lab page; playable: V → VFX → its tile), what is unverified;
+the size cost is unknown until an export. Offer in one line to commit and push the kit.

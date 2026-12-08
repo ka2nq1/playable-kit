@@ -1,21 +1,23 @@
 ---
 name: kit-pull
-description: Update the current playable's copied kit files (editor, vfx-lab effects, vendored path editor) to the latest playable-kit, keeping local and deliberate differences. Use when the user says /kit-pull, "онови кіт", or before starting new work in an older playable.
+description: Update the current playable's kit tools (editor, vfx-lab effects, path editor, cinematic) to their latest versions in ToolHub, keeping local and deliberate differences. Use when the user says /kit-pull, "онови кіт", or before starting new work in an older playable.
 ---
 
-# playable-kit → playable
+# ToolHub → playable
 
-The kit (`~/projects/playable-kit`) is the single source: editor, `vfx-lab/` effects and the path
-editor all come from it.
+Kit tools reach playables through ToolHub (`toolhub`, see `~/projects/tool-hub/README.md`); a version
+exists there once someone ran `toolhub publish` in the kit.
 
-1. `git -C ~/projects/playable-kit pull --ff-only` (if offline or not fast-forward, say so and go on
-   with the local kit).
-2. `node ~/projects/playable-kit/scripts/kit.mjs pull <playable> --dry-run` → show what would update;
-   then run it for real. Kit files added since the install arrive too.
-3. `conflict` files: show both sides' change briefly, propose a merge, ask per file (keep mine /
-   take kit / merged). After writing the merge: `kit.mjs resolve <playable> <file>`.
-4. Read `CHANGELOG.md` entries newer than the playable's kit commit (`.kit.json` → `kit.commit`) for
-   steps that need project changes (a new config field, a renamed hook) and apply them to
-   `dev/editor.config.ts` / the kit host call.
+1. No `.toolhub.json` but a `.kit.json` → `toolhub adopt` first (matches every kit file to its tool,
+   keeps local changes visible). Show its summary.
+2. `toolhub status` → which tools have newer versions, which files are changed here.
+3. `toolhub update --dry-run`, show it; then `toolhub update`. Files new in a version arrive too.
+4. `conflict` files: show both sides' change briefly (upstream:
+   `~/.toolhub/cache/<id>/<version>/files/<path>`), propose a merge, ask per file (keep mine / take
+   the tool's / merged). After writing the merge: `toolhub resolve <file>`.
+   `changed here` files are kept — offer `/kit-push` for them at the end.
+5. Read the tool's CHANGELOG in `.toolhub/docs/<id>/` for entries newer than the old version — steps
+   that need project changes (a new config field, a renamed hook) go into `dev/editor.config.ts` /
+   the kit host call.
 
-Finish with: updated files, merged conflicts, project-side changes. No builds unless asked.
+Finish with: updated tools (old → new), merged conflicts, project-side changes. No builds unless asked.

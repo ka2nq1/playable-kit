@@ -3,8 +3,10 @@
 **[▶ Live demo](https://ka2nq1.github.io/playable-kit/)** — a playable built from this repo; press **V** for the editor.
 
 Усе для створення 3D-плеєблів на `@hitplay/playable_template` в одному репозиторії: едітор, лаба
-ефектів, path-editor, скіли й правила Claude Code. Нічого не ставиться як пакет: файли копіюються в плеєбл, а `.kit.json` у плеєблі пам'ятає, звідки
-кожен файл і яким він був у момент копіювання. Тому правки ходять в обидва боки.
+ефектів, path-editor, сінематики, скіли й правила Claude Code. У плеєбли інструменти кіту потрапляють через
+**[ToolHub](https://toolhub-69n.pages.dev)** (`toolhub add vfx-lab=firepit`, `toolhub add kit-editor`…): файли копіюються,
+а `.toolhub.json` пам'ятає, звідки кожен файл і яким він був у момент копіювання. Тому правки ходять в обидва боки
+(`toolhub update` / `toolhub push`). Кожна папка інструмента має `toolhub.json`; нова версія → `toolhub publish <папка>`.
 
 ## Склад
 
@@ -18,7 +20,7 @@
 | `skills/` | скіли Claude Code (лінкуються в `~/.claude/skills`) |
 | `agents/` | `scout` (Haiku: пошук), `coder` (Sonnet: механічні правки за планом) |
 | `rules/playable.md` | спільні правила для всіх плеєблів |
-| `scripts/kit.mjs` | копіювання з трекінгом: `install-editor`, `copy`, `status`, `pull`, `push`, `resolve`, `diverge` |
+| `scripts/kit.mjs` | старе копіювання з трекінгом (`.kit.json`); плеєбли з ним переводяться на ToolHub через `toolhub adopt` |
 | `INBOX.md` | баги та незручності, знайдені під час роботи над плеєблами |
 
 ## Встановлення на машину
@@ -27,6 +29,8 @@
 git clone https://github.com/ka2nq1/playable-kit ~/projects/playable-kit
 cd ~/projects/playable-kit && npm run setup     # залежності лаби й path-editor + лінки скілів
 ```
+
+ToolHub CLI (`toolhub`) — один раз: [tool-hub](https://github.com/ka2nq1/tool-hub#встановлення).
 
 Оновити все разом: `git pull`. Команди з кореня: `npm run lab` (лаба на :5188),
 `npm run demo` (демо-плеєбл), `npm run path-editor:test`, `npm run vendor`.

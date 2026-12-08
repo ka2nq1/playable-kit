@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "cinematic",
     "name": "Cinematic (C)",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "summary": "Slow-motion projectile shot cinematics: keys drive slow motion, camera and look point; the game's objects and events play along. One JSON drives the game and the editor (C).",
     "kind": "mixed",
     "tags": [

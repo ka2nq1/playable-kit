@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/ka2nq1/tool-hub/main/schema/toolhub.schema.json",
     "id": "kit-editor",
     "name": "Kit editor (V)",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "summary": "In-game editor for 3D playables: routes and markers, a grid of placeable map VFX with live previews, a Tune tab. Opens with V in its own window.",
     "kind": "editor",
     "tags": [

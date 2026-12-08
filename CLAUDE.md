@@ -4,7 +4,7 @@ One repository for everything a playable takes from us, copied into playables as
 
 | Folder | What | Own rules |
 | --- | --- | --- |
-| `editor/` | the in-game editor, copied by `scripts/kit.mjs` | below |
+| `editor/` | the in-game editor (ToolHub tool `kit-editor`) | below |
 | `vfx-lab/` | effects workbench; `vfx-lab/src/vfx/` is what playables copy | `vfx-lab/CLAUDE.md` |
 | `path-editor/` | three-path-editor source (tests, demo, build) | `path-editor/CLAUDE.md` |
 | `vfx/` | adapters that make lab effects editor map effects | `vfx/ADAPTER.md` |
@@ -17,7 +17,7 @@ Work inside `vfx-lab/` or `path-editor/` follows that folder's CLAUDE.md as well
 
 ## Invariants
 
-- `editor/files/**` mirrors a playable's root and is copied verbatim by `scripts/kit.mjs`. Nothing
+- `editor/files/**` mirrors a playable's root and is copied verbatim (ToolHub; `scripts/kit.mjs` for old playables). Nothing
   in it may name a specific game's classes (`ThreeC`, `TimeC`, `MapC`…). A game is reached only
   through `dev/editor.config.ts` (`EditorConfig`, `dev/kit/config.ts`) and `setKitHost`
   (`src/kit/host.ts`). Need something from the game? Add a hook to one of those two.

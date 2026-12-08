@@ -21,7 +21,7 @@ and offers the options listed under that step.
 | `dev/vfx/entries/`, `dev/vfx/panels/`, `src/controllers/VFX/` | kit adapters (tracked) | controllers yes | per effect — `vfx/ADAPTER.md` |
 | `src/resources/editor/placements.json` | playable | yes | every marker and route |
 | `src/resources/editor/defaults/` | playable | no | starting settings for new effect instances |
-| `.kit.json` | playable | no | what was copied from where (see `scripts/kit.mjs`) |
+| `.toolhub.json` | playable | no | what was installed from ToolHub, and each file's hash at install (older playables: `.kit.json`, see `toolhub adopt`) |
 
 Kit-owned files are never edited in the playable for project needs. A real bug fix there is fine —
 `/kit-push` takes it back to the kit. Everything game-specific goes into `dev/editor.config.ts`.
@@ -30,13 +30,15 @@ Kit-owned files are never edited in the playable for project needs. A real bug f
 
 ### 1. Copy
 
+From ToolHub (tool `kit-editor`; `path-editor` comes along), in the playable's root:
+
 ```
-node ~/projects/playable-kit/scripts/kit.mjs install-editor <playable> --dry-run
-node ~/projects/playable-kit/scripts/kit.mjs install-editor <playable>
+toolhub add kit-editor --dry-run
+toolhub add kit-editor
 ```
 
 Never overwrites. A file reported as *skipped* already exists with other content:
-- a previous kit install → `kit.mjs status` / `/kit-pull`;
+- a previous kit install (`.kit.json`) → `toolhub adopt`, then `toolhub status` / `/kit-pull`;
 - the project's own file at the same path → rename one of them, or keep the project's and mark it
   `diverge` with the reason.
 

@@ -45,11 +45,11 @@ Independent of the kit editor (V): a playable can have either or both.
 
 ## Installing into a playable
 
+From ToolHub, in the playable's root:
+
 ```
-KIT=~/projects/playable-kit
-node $KIT/scripts/kit.mjs copy <playable> cinematic/files/src/kit/cinematic src/kit/cinematic
-node $KIT/scripts/kit.mjs copy <playable> cinematic/files/dev/cinematic dev/cinematic
-node $KIT/scripts/kit.mjs copy <playable> cinematic/files/templateLibs/cinematicEditorPlugin.mjs templateLibs/cinematicEditorPlugin.mjs
+toolhub add cinematic --dry-run
+toolhub add cinematic                  # + vfx-lab=bullettrail for the projectile trail
 ```
 
 1. **vite.config.js:** `plugins: [...template.plugins, cinematicEditorPlugin()]`

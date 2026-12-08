@@ -15,12 +15,11 @@ The demo (`demo/`) uses exactly these files, so an adapter that works there work
 
 ## Adding an effect to a playable
 
+From ToolHub, in the playable's root (`core` and `kit-editor` come along):
+
 ```
-KIT=~/projects/playable-kit
-node $KIT/scripts/kit.mjs copy <playable> vfx-lab/src/vfx/core src/vfx/core               # once
-node $KIT/scripts/kit.mjs copy <playable> vfx-lab/src/vfx/effects/<id> src/vfx/effects/<id>
-node $KIT/scripts/kit.mjs copy <playable> vfx/adapters/<id>/src src
-node $KIT/scripts/kit.mjs copy <playable> vfx/adapters/<id>/dev dev
+toolhub add vfx-lab=adapter/<id> --dry-run
+toolhub add vfx-lab=adapter/<id>
 ```
 
 Then two lines in the playable: `import x from "./entries/<id>"` into `VFX_ENTRIES` in
