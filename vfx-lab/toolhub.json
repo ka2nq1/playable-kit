@@ -17,6 +17,7 @@
     "docs": {
         "readme": "README.md",
         "integration": "INTEGRATION.md",
+        "changelog": "../CHANGELOG.md",
         "extra": [
             "../vfx/ADAPTER.md"
         ]
