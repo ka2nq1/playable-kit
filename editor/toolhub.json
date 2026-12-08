@@ -9,7 +9,7 @@
     "compat": { "three": ">=0.184", "playable_template": "3D" },
     "requires": ["path-editor"],
     "suggests": ["vfx-lab"],
-    "docs": { "integration": "INTEGRATION.md", "changelog": "../CHANGELOG.md" },
+    "docs": { "readme": "INTEGRATION.md", "integration": "INTEGRATION.md", "changelog": "../CHANGELOG.md" },
     "demo": { "dir": "../demo", "build": "npm run build", "out": "dist", "env": { "DEMO_BASE": "./" } },
     "files": [
         { "from": "files", "to": "", "exclude": ["src/vendor/three-path-editor", "dev/vendor/three-path-editor"] }
