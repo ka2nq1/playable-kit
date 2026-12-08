@@ -12,6 +12,10 @@ npm install
 npm start          # http://localhost:5188
 ```
 
+**Online:** ToolHub → VFX lab (`/lab`) frames the published lab: tune an effect, save the values as
+a team preset, and install the effect alone with them — `toolhub add vfx-lab=effect/<id> --preset <n>`
+writes the preset into `src/vfx/effects/<id>/<id>-vfx.json` (marked divergent, so updates keep it).
+
 ---
 
 ## What is in the box

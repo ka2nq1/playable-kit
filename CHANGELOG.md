@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- vfx-lab: the standalone lab answers ToolHub's online VFX lab (`src/lab/hub.ts`, postMessage) —
+  presets are loaded over the effect's JSON and the current config is read back; `?effect=<id>`
+  opens an effect directly.
 - **Breaking — kit-editor is gone.** Its editor is now part `editor` of two independent tools:
   `path-editor` (V: routes, markers, Tune, project sections) and `vfx-lab` (B: the VFX grid; map
   effects are `map/<id>`, which replace `kit-editor=adapter/<id>`). The key is the playable's own

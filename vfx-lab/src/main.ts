@@ -8,6 +8,7 @@ import { Environment } from "./lab/Environment";
 import { ControlPanel } from "./lab/ui/ControlPanel";
 import { StatsOverlay } from "./lab/ui/StatsOverlay";
 import { EFFECTS, type LabEffectHandle } from "./lab/registry";
+import { connectHub, effectFromUrl } from "./lab/hub";
 
 const container = document.getElementById("app");
 if (!container) throw new Error("vfx-lab: #app container is missing from index.html");
@@ -21,7 +22,8 @@ document.body.appendChild(panel.dom);
 const stats = new StatsOverlay();
 document.body.appendChild(stats.dom);
 
-let currentEntryId = EFFECTS[0].id;
+let currentEntryId = effectFromUrl(EFFECTS) ?? EFFECTS[0].id;
+let notifyHub: ((effect: string) => void) | null = null;
 let current: LabEffectHandle | null = null;
 
 function loadEffect(id: string): void {
@@ -36,6 +38,7 @@ function loadEffect(id: string): void {
     app.scene.add(current.object3d);
 
     buildPanel();
+    notifyHub?.(entry.id);
 }
 
 function buildPanel(): void {
@@ -72,6 +75,7 @@ function buildPanel(): void {
 let cameraPreset: CameraPresetName = "playable";
 
 loadEffect(currentEntryId);
+notifyHub = connectHub({ effects: EFFECTS, current: () => ({ id: currentEntryId, handle: current }), load: loadEffect });
 
 app.onFrame((dt) => {
     environment.update(dt);
